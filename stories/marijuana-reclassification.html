@@ -114,11 +114,22 @@ footer a{color:#E5E7EB}
 @media (max-width:960px){.art-grid{grid-template-columns:1fr;gap:28px}.art-side{order:-1}.art-side .author,.art-side .gbox{display:none}}
 @media (max-width:640px){.wrap{padding:0 18px}.art-body{font-size:18px}.titlecard{aspect-ratio:auto;padding:56px 20px 22px}.pager{grid-template-columns:1fr}.pager a.next{text-align:left}.g-story-head{grid-template-columns:1fr}}
 
+.vid{position:relative;aspect-ratio:16/9;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v-list{display:flex;flex-direction:column}
+.v-item{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;padding:36px 0;border-bottom:1px solid var(--rule);align-items:start}
+.v-text h2{margin:8px 0 6px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+.v-text p{margin:14px 0 0;font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.6;color:var(--body)}
+.v-text .v-role{font-family:Inter,sans-serif;font-size:14px;color:var(--muted)}
+.v-text .readlink{display:inline-block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none}
+@media (max-width:860px){.v-item{grid-template-columns:1fr;gap:18px}}
+.hero .vid{max-width:880px}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap"><a class="brand" href="../">Devin Pavlou</a>
-<nav aria-label="Main"><a href="../#work">Work</a><a href="../graphics.html">Graphics</a><a href="../#latest">Newsletter</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav></div></header>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../graphics.html">Graphics</a><a href="../video.html">Video</a><a href="../#latest">Newsletter</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav></div></header>
 
 <main class="wrap">
   <article>
