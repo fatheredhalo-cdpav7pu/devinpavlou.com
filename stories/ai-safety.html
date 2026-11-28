@@ -132,6 +132,14 @@ footer a{color:#E5E7EB}
 .tag{font-weight:600;color:var(--red)}
 .label .count{color:var(--muted);font-weight:600;margin-left:6px}
 
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111827;color:#fff;display:block}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vplay .vtitle{position:absolute;left:20px;right:20px;bottom:18px;text-align:left;font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,26px);line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.vplay .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(185,28,28,.92);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px}
+.vplay:hover .vbtn,.vplay:focus-visible .vbtn{background:#B91C1C;transform:translate(-50%,-50%) scale(1.06)}
+.vlink{margin:8px 0 0;font-family:Inter,sans-serif;font-size:13px}
+.vlink a{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -146,7 +154,7 @@ footer a{color:#E5E7EB}
       <div class="byline-row"><img src="../headshot-square.jpg" alt="" width="44" height="44">
         <div><span class="by">By <a href="../#about">Devin Pavlou</a> and Lauren Keenan</span><span class="pub">Originally published in Straight Arrow News · Sept. 2, 2025 · 3 interactive graphics</span></div></div>
     </header>
-    <figure class="hero"><div class="vid"><iframe src="https://www.dailymotion.com/embed/video/x9spzb8" title="AI safety and the potential apocalypse" allow="fullscreen; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><figcaption>Watch the video version of this story. <span class="credit">Straight Arrow News, via Dailymotion</span></figcaption></figure><figure class="hero" hidden><div class="titlecard"><span class="tc-kicker">AI · Safety</span><div class="tc-big">The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI systems surpass human intelligence.</div></div></figure>
+    <figure class="hero"><div class="vid"><button class="vplay" type="button" data-vid="x9spzb8" aria-label="Play video: AI safety and the potential apocalypse"><img src="https://s1.dmcdn.net/v/ZJzy41f2wHINsjRFI/x720" alt="" loading="lazy" onerror="this.remove()"><span class="vtitle">AI safety and the potential apocalypse</span><span class="vbtn" aria-hidden="true">▶</span></button></div><p class="vlink"><a href="https://www.dailymotion.com/video/x9spzb8" target="_blank" rel="noopener">Video not playing? Watch it on Dailymotion ↗</a></p></figure><figure class="hero" hidden><div class="titlecard"><span class="tc-kicker">AI · Safety</span><div class="tc-big">The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI systems surpass human intelligence.</div></div></figure>
     <div class="art-grid">
       <div class="art-body">
 <p>As companies continue to push the boundaries of artificial intelligence, predictions regarding the technology’s capabilities also evolve. Artificial general intelligence, or AI as intelligent as humans, was once thought to be decades away. Now, even the “godfather of AI,” Geoffrey Hinton, believes <a href="https://www.cnn.com/2025/08/13/tech/ai-geoffrey-hinton#:~:text=%E2%80%9CA%20reasonable%20bet%20is%20sometime%20between%20five%20and%2020%20years%2C%E2%80%9D%20he%20said." target="_blank" rel="noopener">it may arrive </a>in just five years.</p>
@@ -227,5 +235,6 @@ footer a{color:#E5E7EB}
 </main>
 <footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
 <script src="https://public.flourish.studio/resources/embed.js"></script>
+<script>document.querySelectorAll('.vplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://geo.dailymotion.com/player.html?video='+b.dataset.vid+'&autoplay=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);}));</script>
 </body>
 </html>

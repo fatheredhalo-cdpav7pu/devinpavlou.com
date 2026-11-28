@@ -132,6 +132,14 @@ footer a{color:#E5E7EB}
 .tag{font-weight:600;color:var(--red)}
 .label .count{color:var(--muted);font-weight:600;margin-left:6px}
 
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111827;color:#fff;display:block}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vplay .vtitle{position:absolute;left:20px;right:20px;bottom:18px;text-align:left;font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,26px);line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.vplay .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(185,28,28,.92);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px}
+.vplay:hover .vbtn,.vplay:focus-visible .vbtn{background:#B91C1C;transform:translate(-50%,-50%) scale(1.06)}
+.vlink{margin:8px 0 0;font-family:Inter,sans-serif;font-size:13px}
+.vlink a{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -203,5 +211,6 @@ footer a{color:#E5E7EB}
 </main>
 <footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
 <script src="https://public.flourish.studio/resources/embed.js"></script>
+<script>document.querySelectorAll('.vplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://geo.dailymotion.com/player.html?video='+b.dataset.vid+'&autoplay=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);}));</script>
 </body>
 </html>

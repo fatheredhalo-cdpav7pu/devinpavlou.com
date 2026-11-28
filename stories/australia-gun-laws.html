@@ -132,6 +132,14 @@ footer a{color:#E5E7EB}
 .tag{font-weight:600;color:var(--red)}
 .label .count{color:var(--muted);font-weight:600;margin-left:6px}
 
+.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#111827;color:#fff;display:block}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vplay .vtitle{position:absolute;left:20px;right:20px;bottom:18px;text-align:left;font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,26px);line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.vplay .vbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(185,28,28,.92);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:6px}
+.vplay:hover .vbtn,.vplay:focus-visible .vbtn{background:#B91C1C;transform:translate(-50%,-50%) scale(1.06)}
+.vlink{margin:8px 0 0;font-family:Inter,sans-serif;font-size:13px}
+.vlink a{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -157,8 +165,7 @@ footer a{color:#E5E7EB}
 <figure class="datafig" id="g-26958893"><p class="fig-title">Australia Gun Deaths</p><div class="flourish-embed" data-src="visualisation/26958893"><noscript><a href="https://public.flourish.studio/visualisation/26958893/">View the interactive graphic: Australia Gun Deaths</a></noscript></div><figcaption><span class="credit">Graphic by Devin Pavlou.</span> <a href="../graphics.html#g-26958893">See all my graphics</a></figcaption></figure>
 <p>Australia recorded 12 mass shootings before it restricted gun ownership after the Port Arthur episode — and, according to <a href="https://www.usatoday.com/story/news/world/2025/12/15/australia-gun-laws-bondi-beach-shooting/87771943007/" target="_blank" rel="noopener">USA Today</a>, four since then. From 1996 to August 2025, the U.S. has had 135 mass shootings, <a href="https://www.statista.com/statistics/811487/number-of-mass-shootings-in-the-us/?srsltid=AfmBOorr8htVl6NU4hGd6d6dqhn-vcjnQOAYGLBKMstrX0K77pcZZQEq" target="_blank" rel="noopener">according to Statista</a>.</p>
 <p>In Australia, a person must obtain a license to own firearms and must be able to show one “<a href="https://www.austlii.edu.au/cgi-bin/viewdoc/au/legis/nsw/consol_act/fa1996102/s12.html" target="_blank" rel="noopener">genuine reason</a>” — excluding self-defense — they need them.</p>
-<p>Some of these “genuine reasons” include hunting, sport shooting, pest control and farm work.</p>
-<p>Following the 1996 gun restrictions, Australia bought back 650,000 now-prohibited firearms from the public.</p>
+<p>Following the 1996 gun restrictions, Australia bought back Some of these “genuine reasons” include hunting, sport shooting, pest control and farm work.</p>
 <p>The country also has a <a href="https://www.police.qld.gov.au/weapon-licensing/what-are-weapons-categories" target="_blank" rel="noopener">license category system</a> that restricts holders to specific types of firearms. A handgun, for instance, requires a Category H license.</p>
 <p>According to investigators, one of the suspects in the Bondi Beach shooting, Sajid Akram, <a href="https://www.abc.net.au/news/2025-12-16/bondi-shooter-legally-had-many-guns-australian-laws-explained/106145624" target="_blank" rel="noopener">had an AB firearm license</a>. They said he legally owned six firearms, and video of the shooting shows Sajid Akram and his son Naveed Akram using at least three weapons during the attack.</p>
 <h2>What guns did the Bondi Beach shooters use?</h2>
@@ -192,5 +199,6 @@ footer a{color:#E5E7EB}
 </main>
 <footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
 <script src="https://public.flourish.studio/resources/embed.js"></script>
+<script>document.querySelectorAll('.vplay').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://geo.dailymotion.com/player.html?video='+b.dataset.vid+'&autoplay=1';f.title=b.getAttribute('aria-label');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);}));</script>
 </body>
 </html>
