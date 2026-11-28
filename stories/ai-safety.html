@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI safety and the potential apocalypse: What people can do now to prevent it · Devin Pavlou</title>
+<meta name="description" content="The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI syst">
+<meta property="og:title" content="AI safety and the potential apocalypse: What people can do now to prevent it">
+<meta property="og:description" content="The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI syst">
+<meta property="og:image" content="https://devinpavlou.com/headshot-square.jpg">
+<link rel="canonical" href="https://devinpavlou.com/stories/ai-safety.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111827'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--body:#374151;--muted:#4B5563;--rule:#D6D1C4;--red:#B91C1C;--hl:#FDE68A;--bg:#F6F3EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.label{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.byline{font-size:13px;color:var(--muted)}
+.topbar{background:var(--ink);color:#F9FAFB;border-bottom:3px double #F9FAFB}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand{color:#fff;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:24px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.topbar nav a{color:#E5E7EB;text-decoration:none}
+.topbar nav a[aria-current]{color:#fff;border-bottom:2px solid var(--red)}
+.topbar a:hover{color:#FCA5A5}
+.art-head{max-width:880px;padding:40px 0 24px;display:flex;flex-direction:column;gap:14px}
+.art-head h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+.byline-row{display:flex;align-items:center;gap:12px;padding-top:6px}
+.byline-row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.byline-row .by{display:block;font-weight:700;font-size:15px}
+.byline-row .by a{text-decoration:none;border-bottom:2px solid var(--rule)}
+.byline-row .pub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.hero{margin:0 0 8px}
+.titlecard{position:relative;aspect-ratio:3/1;min-height:240px;background:var(--card,#111827);color:#F9FAFB;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
+.titlecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.6px);background-size:10px 10px}
+.tc-kicker{position:relative;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D1D5DB;margin-bottom:12px}
+.tc-big{position:relative;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,38px);line-height:1.18;max-width:30ch}
+figcaption{font-size:13px;line-height:1.5;color:var(--muted);padding-top:8px;font-family:Inter,system-ui,sans-serif}
+.art-grid{display:grid;grid-template-columns:minmax(0,680px) minmax(0,340px);justify-content:space-between;gap:56px;padding:32px 0 48px;border-bottom:1px solid var(--rule)}
+.art-body{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.7;color:#1F2937}
+.art-body p{margin:0 0 1.15em}
+.art-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.art-body a:hover{color:var(--red)}
+.art-body h2{font-family:'Playfair Display',Georgia,serif;font-size:27px;line-height:1.2;margin:1.6em 0 .6em;color:var(--ink)}
+.art-body > p:first-child::first-letter{float:left;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:4.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--ink)}
+.art-body > p.series:first-child::first-letter{float:none;font:inherit;padding:0}
+.series{font-style:italic;color:var(--muted);border-left:3px solid var(--red);padding-left:14px}
+.tweet{margin:1.4em 0;padding:16px 20px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.tweet p{margin:0 0 .5em}
+.tweet cite{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.datafig{margin:1.8em 0;padding:18px 0 10px;border-top:4px solid var(--ink);border-bottom:1px solid var(--rule);scroll-margin-top:20px}
+.fig-title{margin:0 0 10px !important;font-family:Inter,sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.datafig .credit{font-weight:600;color:var(--ink)}
+.endmark{font-size:12px;color:var(--red);margin-top:-.4em}
+.provenance{margin-top:28px;padding:18px 20px;background:#EFEBE1;font-family:Inter,sans-serif;font-size:14px;line-height:1.6;color:var(--body)}
+.provenance p{margin:0 0 8px}
+.provenance a{font-weight:600;color:var(--red);text-decoration:none}
+.art-side{display:flex;flex-direction:column;gap:22px}
+.box{background:#fff;border:1px solid var(--rule);padding:20px 22px}
+.box h2{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.box p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+.wtsm{border-top:4px solid var(--ink)}
+.wtsm > p{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:#1F2937}
+.wtsm ol{list-style:none;counter-reset:w;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.wtsm li{counter-increment:w;position:relative;padding:14px 0 0 40px;border-top:1px solid #E5E7EB;font-size:14px;line-height:1.55;color:var(--body)}
+.wtsm li::before{content:counter(w);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wtsm li strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.gbox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gbox a{font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.gbox a:hover{color:var(--red)}
+.gbox .all{display:inline-block;margin-top:12px;font-size:13px;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.author{display:flex;gap:14px;align-items:flex-start}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.author h2{color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.author-links{margin-top:8px !important;font-size:14px !important}
+.author-links a{color:var(--red);text-decoration:none;font-weight:600}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:6px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:19px;line-height:1.3}
+.pager a span{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pager a.next{text-align:right}
+.btn{display:inline-block;padding:12px 18px;border:2px solid var(--ink);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.btn:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#E5E7EB}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-size:13px}
+footer a{color:#E5E7EB}
+/* graphics page */
+.g-head{padding:44px 0 20px;border-bottom:1px solid var(--rule)}
+.g-head h1{margin:8px 0 12px;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(36px,5vw,58px);line-height:1.05}
+.g-head p{max-width:62ch;margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.6;color:var(--body)}
+.g-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.g-jump a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border:1px solid var(--rule);background:#fff}
+.g-jump a:hover{border-color:var(--ink)}
+.g-section{padding:36px 0 8px}
+.g-section > .label{border-bottom:3px double var(--ink);padding-bottom:10px}
+.g-story{padding:28px 0 32px;border-bottom:1px solid var(--rule)}
+.g-story-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end;margin-bottom:18px}
+.g-story-head h2{margin:6px 0 0;font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+.g-story-head h2 a{text-decoration:none}
+.g-story-head h2 a:hover{color:var(--red)}
+.g-story-head .readlink{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);text-decoration:none;white-space:nowrap}
+.g-story-head .readlink:hover{text-decoration:underline}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:22px}
+.g-card{margin:0;background:#fff;border:1px solid var(--rule);padding:16px 18px 12px}
+.g-card.wide{grid-column:1/-1}
+.g-card .fig-title{margin-bottom:8px !important}
+.g-card figcaption a{color:var(--red);font-weight:600;text-decoration:none}
+.g-card figcaption a:hover{text-decoration:underline}
+@media (max-width:960px){.art-grid{grid-template-columns:1fr;gap:28px}.art-side{order:-1}.art-side .author,.art-side .gbox{display:none}}
+@media (max-width:640px){.wrap{padding:0 18px}.art-body{font-size:18px}.titlecard{aspect-ratio:auto;padding:56px 20px 22px}.pager{grid-template-columns:1fr}.pager a.next{text-align:left}.g-story-head{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="../">Devin Pavlou</a>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../graphics.html">Graphics</a><a href="../#latest">Newsletter</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav></div></header>
+
+<main class="wrap">
+  <article>
+    <header class="art-head">
+      <span class="kicker">AI · Safety</span>
+      <h1>AI safety and the potential apocalypse: What people can do now to prevent it</h1>
+      <div class="byline-row"><img src="../headshot-square.jpg" alt="" width="44" height="44">
+        <div><span class="by">By <a href="../#about">Devin Pavlou</a> and Lauren Keenan</span><span class="pub">Originally published in Straight Arrow News · Sept. 2, 2025 · 3 interactive graphics</span></div></div>
+    </header>
+    <figure class="hero"><div class="titlecard"><span class="tc-kicker">AI · Safety</span><div class="tc-big">The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI systems surpass human intelligence.</div></div></figure>
+    <div class="art-grid">
+      <div class="art-body">
+<p>As companies continue to push the boundaries of artificial intelligence, predictions regarding the technology’s capabilities also evolve. Artificial general intelligence, or AI as intelligent as humans, was once thought to be decades away. Now, even the “godfather of AI,” Geoffrey Hinton, believes <a href="https://www.cnn.com/2025/08/13/tech/ai-geoffrey-hinton#:~:text=%E2%80%9CA%20reasonable%20bet%20is%20sometime%20between%20five%20and%2020%20years%2C%E2%80%9D%20he%20said." target="_blank" rel="noopener">it may arrive </a>in just five years.</p>
+<p>As these timelines condense, a disconnect appears: While a growing number of people use AI daily for work or fun, many remain unaware of its full potential. Sudhanshu Kasewa, an adviser at the nonprofit research group 80,000 Hours, told Straight Arrow News that he sees a wide swing in people’s perception of how the technology could affect the human race.</p>
+<p>“The biggest misconception is that [most people don’t realize] there’s a pretty big set of negative outcomes ranging from a few people losing their jobs, a bunch of misinformation and extinction,” he told SAN.</p>
+<p>While most experts agree AI is likely to lead to a major workforce shakeup, some do believe AI could end civilization. In April, <a href="https://ai-2027.com/" target="_blank" rel="noopener">the AI Futures Project published</a> the fictional case study, AI 2027, which spelled out this fear in detail. But researchers say there are things humanity can do now that can both prevent terrible outcomes and usher in a new age of society.</p>
+<h2>Raising the alarms now</h2>
+<figure class="datafig" id="g-24908898"><p class="fig-title">AI Incidents</p><div class="flourish-embed" data-src="visualisation/24908898"><noscript><a href="https://public.flourish.studio/visualisation/24908898/">View the interactive graphic: AI Incidents</a></noscript></div><figcaption><span class="credit">Graphic by Devin Pavlou.</span> <a href="../graphics.html#g-24908898">See all my graphics</a></figcaption></figure>
+<p>Experts who spoke with SAN stressed a sense of urgency in understanding AI’s effects. Aleksandra Przegalińska, a Harvard researcher specializing in human-AI interaction, noted that AI chatbots from just two years ago would appear primitive to most people today.</p>
+<p>“If we were to look back to 2023 and talk to these early bots, we would think that they’re very limited,” she told SAN.</p>
+<p>In 2022, <a href="https://web.archive.org/web/2026/https://san.com/cc/openais-gpt-5-launch-draws-mixed-reviews-despite-major-advances/" target="_blank" rel="noopener">ChatGPT</a> struggled to solve basic math equations or develop coherent paragraphs. Now, AI systems are <a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener">solving</a> International Mathematical Olympiad problems and earning a <a href="https://www.guinnessworldrecords.com/world-records/760254-highest-ai-score-in-the-sat" target="_blank" rel="noopener">nearly perfect score</a> on the SAT.</p>
+<p>Adam Dorr from RethinkX, a technology-focused think tank, told SAN that if companies and researchers don’t pick up the pace, technology will leave humanity behind.</p>
+<p>“We either solve this by design, or it gets solved without us by default. That’s a recipe for chaos and disaster,” he said. “These are the least capable these systems are ever going to be today.</p>
+<p>Tomorrow, they’re going to be more capable.”</p>
+<p>As AI grows in power, the industry must increase oversight and hire people focused on AI safety, according to Josh Landes from the AI safety training organization, BlueDot Impact. And that needs to happen quickly, he said.</p>
+<p>“There’s just not enough people working on what we think is the most important problem of our lifetime, maybe of humanity overall,” Landes told SAN.</p>
+<h2>A system under stress</h2>
+<figure class="datafig" id="g-24909000"><p class="fig-title">AI risks considered relevant vs. mitigated</p><div class="flourish-embed" data-src="visualisation/24909000"><noscript><a href="https://public.flourish.studio/visualisation/24909000/">View the interactive graphic: AI risks considered relevant vs. mitigated</a></noscript></div><figcaption><span class="credit">Graphic by Devin Pavlou.</span> <a href="../graphics.html#g-24909000">See all my graphics</a></figcaption></figure>
+<p>According to the Stanford Institute for Human-Centered Artificial Intelligence, in 2024, “AI-related incidents” – such as security issues, system failures and research misconduct – <a href="https://hai.stanford.edu/assets/files/hai_ai_index_report_2025.pdf" target="_blank" rel="noopener">jumped</a> 56.4% from the previous year. Since 2013, AI incidents have increased twentyfold. For example, in 2024, explicit AI-generated “deepfake” images of Taylor Swift <a href="https://www.theverge.com/2024/1/25/24050334/x-twitter-taylor-swift-ai-fake-images-trending" target="_blank" rel="noopener">“flooded” X</a> despite the company’s policies banning manipulated media and nonconsensual nudity. Following the incident, hundreds of AI researchers and activists <a href="https://natlawreview.com/article/why-taylor-swift-ai-scandal-pushing-lawmakers-address-pornographic-deepfakes#google_vignette:~:text=Federal%20Deepfake%20Legislation" target="_blank" rel="noopener">signed an open letter</a> urging lawmakers to criminalize such images.</p>
+<p>As these incidents increase, the number of people dedicated to preventing them remains low.</p>
+<p>“The community of people thinking about AI safety numbers in the low tens of thousands,” Kasewa told SAN. “In comparison to that, there’s 100,000 people working as machine learning engineers and researchers … trying to build really, really powerful AI systems that could be quite dangerous.”</p>
+<p>Investment patterns offer insight into companies’ priorities.</p>
+<p>“We’re on track to see maybe like $500 billion in AI investments in this year alone,” Landes told SAN. “Maybe for every $100 that go into capabilities, maybe $1 is spent on safety. I think that ratio is maybe not so good.”</p>
+<p>The regulatory framework also lags behind AI’s technological advancement. The U.S. still lacks a comprehensive federal law regulating AI.</p>
+<p>“AI in the U.S. is currently less regulated than a taco truck, which sounds insane to me,” Kasewa told SAN.</p>
+<h2>The alignment challenge</h2>
+<p>Alignment is at the heart of AI safety. In simple terms, alignment is the assurance that AI systems behave according to human values, goals and intentions.</p>
+<p>Despite being trained by Meta to be honest, the Diplomacy-playing AI, CICERO, developed strategies that involved premeditated deception to win the game.</p>
+<p>An AI that becomes misaligned could create unintended consequences. Those consequences could even lead to harm. In 2010, two trading algorithms designed to maximize profits <a href="https://corporatefinanceinstitute.com/resources/equities/2010-flash-crash/#:~:text=A%20single%20selling%20order%20of%20an%20enormously%20large%20amount%20of%20E%2DMini%20S%26P%20contracts%20and%20subsequent%20aggressive%20selling%20orders%20executed%20by%20high%2Dfrequency%20algorithms%20triggered%20the%20massive%20decline%20in%20market%20prices%2C%20which%20was%20already%20accruing%20exponentially%20due%20to%20prevailing%20negative%20market%20trends%20at%20that%20time." target="_blank" rel="noopener">triggered a market collapse</a>, wiping out nearly $1 trillion.</p>
+<p>Challenges with alignment are complicated by a fundamental problem: Today’s most advanced AIs work in ways that sometimes even their creators don’t comprehend. These machines are sometimes called “black boxes,” meaning researchers put in a prompt and receive the answer they want without knowing how the machine arrived at that answer.</p>
+<p>“We don’t have transparency. Most of the models, unfortunately, are characterized by opacity,” Przegalińska told SAN. “We don’t understand what’s happening inside, and it’s very hard to achieve a goal of full transparency of a model.”</p>
+<p>That opacity becomes more dangerous as AI’s capabilities increase.</p>
+<p>“If AI develops certain research capabilities that are sort of not perceivable for us, we might not even understand what AI has discovered, and we won’t be able to make products out of it,” Przegalińska said. “There will be a sort of a parallel society of AI researchers and human researchers, and these will not intersect.”</p>
+<h2>Is it too late?</h2>
+<p>Governments have begun responding to such concerns in recent years.</p>
+<p>In the United Kingdom, lawmakers created the<a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener"> AI Security Institute</a>, the first state-backed organization dedicated to ensuring advanced AI is safe and helpful.</p>
+<p>“I’m quite impressed by the UK AI Security Institute,” Kasewa told SAN. “I don’t know of any other government body anywhere in the world that actually has that kind of mandate.”</p>
+<p>Still, broader government comprehension lags behind AI’s reach, contributing to what Landes called a consistent gap in understanding.</p>
+<p>“I do think in many parts of the government, people are not thinking about AI being like the super big cross-cutting thing that it’s very likely going to be,” Landes told SAN.</p>
+<h2>Industry’s safety deficit</h2>
+<p>As AI companies race to be the first to develop AI as capable as a human, another misalignment is taking shape: companies can choose to prioritize research that will generate the most revenue amid little external pressure to prioritize safety.</p>
+<p>“This is the peril of being in arms race conditions … you throw caution to the wind,” Dorr, from RethinkX, told SAN.</p>
+<p>This creates what Kasewa describes as a fundamental coordination concern.</p>
+<p>“There’s just such few local incentives pushing in these directions,” he said. “No one is noticing that their own actions don’t align with those global incentives.”</p>
+<p>Even Hinton, the “godfather of AI,” <a href="https://www.cbsnews.com/news/godfather-of-ai-geoffrey-hinton-ai-warning/#:~:text=%22If%20you%20look%20at%20what%20the%20big%20companies%20are%20doing%20right%20now%2C%20they%27re%20lobbying%20to%20get%20less%20AI%20regulation.%20There%27s%20hardly%20any%20regulation%20as%20it%20is%2C%20but%20they%20want%20less%2C%22%20Hinton%20said." target="_blank" rel="noopener">has criticized</a> the industry’s attempt to limit regulation.</p>
+<h2>What needs to change</h2>
+<figure class="datafig" id="g-24909412"><p class="fig-title">Historic and projected AI progression</p><div class="flourish-embed" data-src="visualisation/24909412"><noscript><a href="https://public.flourish.studio/visualisation/24909412/">View the interactive graphic: Historic and projected AI progression</a></noscript></div><figcaption><span class="credit">Graphic by Devin Pavlou.</span> <a href="../graphics.html#g-24909412">See all my graphics</a></figcaption></figure>
+<p>AI safety challenges will require a multipronged approach, from technical research to international policy.</p>
+<p>On the technical side, researchers told SAN that AI needs to undergo more rigorous testing before it is deployed.</p>
+<p>“One of the biggest priorities is adding capacity. Making sure that the best people working on this are not working only on the capability side but also on the safety side,” Landes told SAN.</p>
+<p>This could be improved if universities, governments and organizations created clear career pathways into AI safety work. More funding invested into safety or alignment training could also boost the number of people working in the field.</p>
+<p>The global nature of AI development requires international cooperation, but only a few countries are developing and researching AI. Kasewa said those countries need to make safety agreements with each other.</p>
+<p>“We need leaders of these countries to come together and agree on all kinds of safety,” he said.</p>
+<p>Those changes should be made now — before companies reach artificial general intelligence, according to Kasewa.</p>
+<p>“Even if it’s happening in the next 15 to 20 years, that’s still a really, really small time. The window for trying to do useful stuff here is going to rapidly shrink,” he told SAN.</p>
+<h2>The choice ahead</h2>
+<p>AI’s path forward depends on choices made now.</p>
+<p>“Let’s assume AGI, we get to it in 2030. That’s 1,600 days right now. You have that many days. Figure out how to make it count,” Landes told SAN.</p>
+<p>Despite the challenges, experts like Kasewa remain hopeful.</p>
+<p>“I think catastrophe is not the default outcome,” he told SAN. “I think this is a solvable problem. I think if we have enough people working on this, if we have enough spending on this, we can make this work.”</p>
+        <p class="endmark" aria-hidden="true">■</p>
+        <div class="provenance"><p>This story was originally published by <strong>Straight Arrow News</strong> on Sept. 2, 2025. Straight Arrow News shut down in November 2026, and I’ve republished my reporting here so it stays available. Photos from the original story are not included.</p><a href="https://web.archive.org/web/20260420100724/https://san.com/cc/ai-safety-and-the-potential-apocalypse-what-people-can-do-now-to-prevent-it/" target="_blank" rel="noopener">See the archived original on the Wayback Machine ↗</a></div>
+      </div>
+      <aside class="art-side">
+        <section class="box wtsm"><h2>Why this story matters</h2><p>The rapid advancement of artificial intelligence is raising urgent concerns about safety, regulation and societal impact, as experts highlight the need for more investment and oversight before AI systems surpass human intelligence.</p><ol><li><strong>AI safety and oversight</strong><span>Experts interviewed highlight a lack of adequate safety measures compared to the pace of AI development, warning that insufficient oversight could lead to unintended harmful consequences.</span></li><li><strong>Regulation and policy</strong><span>The absence of strong regulatory frameworks, especially in the United States, is seen as lagging behind technological progress, increasing risks related to misuse, misinformation and system failures.</span></li><li><strong>Workforce and societal impact</strong><span>According to researchers, AI's rapid evolution could significantly disrupt the workforce and society at large, amplifying both opportunities and risks with potential effects ranging from job displacement to existential threats.</span></li></ol></section>
+        <section class="box gbox"><h2>Graphics in this story</h2><ul><li><a href="#g-24908898">AI Incidents</a></li><li><a href="#g-24909000">AI risks considered relevant vs. mitigated</a></li><li><a href="#g-24909412">Historic and projected AI progression</a></li></ul><a class="all" href="../graphics.html">All my graphics →</a></section>
+        <section class="box author"><img src="../headshot-square.jpg" alt="Devin Pavlou" width="72" height="72">
+          <div><h2>Devin Pavlou</h2><p>Tech &amp; trust reporter covering AI, surveillance and verification. Open to remote reporting roles.</p>
+          <p class="author-links"><a href="mailto:hello@devinpavlou.com">hello@devinpavlou.com</a> · <a href="../resume.pdf">Resume</a></p></div></section>
+      </aside>
+    </div>
+  </article>
+  <nav class="pager" aria-label="More stories with graphics">
+    <a href="brain-rot-nation.html"><span>← Previous</span>Brain rot nation: How TikTok could be unwiring your brain</a>
+    <a href="gaza-disease.html" class="next"><span>Next →</span>WHO says infectious disease ‘spiraling out of control’ in Gaza</a>
+  </nav>
+  <p style="padding:28px 0 48px"><a class="btn" href="../graphics.html">See all my graphics</a></p>
+</main>
+<footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
+<script src="https://public.flourish.studio/resources/embed.js"></script>
+</body>
+</html>
