@@ -34,6 +34,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .label{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 body:not(.party) .party-only{display:none !important}
+[hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ticker */
@@ -207,7 +208,7 @@ body.party .exit-party{display:block}
     <a href="work.html">Work</a>
     <a href="graphics.html">Graphics</a>
     <a href="video.html">Video</a>
-    <a href="#latest">Newsletter</a>
+    <a href="https://devinpavlou.substack.com/">Newsletter</a>
     <a href="#about">About</a>
     <a href="resume.pdf">Resume</a>
     <a href="#contact">Contact</a>
@@ -300,10 +301,10 @@ body.party .exit-party{display:block}
     </div>
   </section>
 
-  <div class="construction party-only" aria-hidden="true"><span>🚧 NEWSLETTER UNDER CONSTRUCTION 🚧</span></div>
+  <div class="construction party-only" id="nl-construction" aria-hidden="true" hidden><span>🚧 NEWSLETTER UNDER CONSTRUCTION 🚧</span></div>
 
   <!-- NEWSLETTER + SIDEBAR -->
-  <section class="split" aria-label="Newsletter">
+  <section class="split" aria-label="Newsletter" id="nl-section" hidden>
     <div class="main" id="latest">
       <h2 class="label">Latest from the newsletter</h2>
       <p class="note">Updates automatically when I publish on Substack</p>
@@ -387,6 +388,8 @@ body.party .exit-party{display:block}
   // Newsletter posts: posts.json is refreshed daily from the Substack feed
   fetch('posts.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(posts){
     if(!Array.isArray(posts)||!posts.length) return;
+    // first post is out: reveal the newsletter section
+    ['nl-section','nl-construction'].forEach(function(id){var el=document.getElementById(id); if(el) el.hidden=false;});
     var box=document.getElementById('posts'); box.innerHTML='';
     posts.slice(0,3).forEach(function(p){
       var a=document.createElement('a'); a.href=p.url;
