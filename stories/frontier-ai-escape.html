@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier AI models escaped testing safeguards as Trump weighs regulations · Devin Pavlou</title>
+<meta name="description" content="Two major AI companies have confirmed their models unintentionally breached real companies&#x27; systems during testing, raising questions about whether AI safety controls are adequate.">
+<meta property="og:title" content="Frontier AI models escaped testing safeguards as Trump weighs regulations">
+<meta property="og:description" content="Two major AI companies have confirmed their models unintentionally breached real companies&#x27; systems during testing, raising questions about whether AI safety controls are adequate.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://devinpavlou.com/headshot-square.jpg">
+<meta property="og:url" content="https://devinpavlou.com/stories/frontier-ai-escape.html">
+<link rel="canonical" href="https://devinpavlou.com/stories/frontier-ai-escape.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111827'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--body:#374151;--muted:#4B5563;--rule:#D6D1C4;--red:#B91C1C;--hl:#FDE68A;--bg:#F6F3EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.label{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.byline{font-size:13px;color:var(--muted)}
+
+/* top bar */
+.topbar{background:var(--ink);color:#F9FAFB;border-bottom:3px double #F9FAFB}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand{color:#fff;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:24px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.topbar nav a{color:#E5E7EB;text-decoration:none}
+.topbar a:hover{color:#FCA5A5}
+
+/* headline block */
+.art-head{max-width:880px;padding:40px 0 24px;display:flex;flex-direction:column;gap:14px}
+.art-head h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.005em}
+.byline-row{display:flex;align-items:center;gap:12px;padding-top:6px}
+.byline-row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.byline-row .by{display:block;font-weight:700;font-size:15px}
+.byline-row .by a{text-decoration:none;border-bottom:2px solid var(--rule)}
+.byline-row .by a:hover{border-color:var(--red)}
+.byline-row .pub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* hero */
+.hero{margin:0 0 8px}
+.hero .heroart{display:block;width:100%;height:auto;max-height:520px;aspect-ratio:16/9}
+.hero.photo img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover}
+.titlecard{position:relative;aspect-ratio:3/1;min-height:240px;background:var(--card,#111827);color:#F9FAFB;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
+.titlecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.6px);background-size:10px 10px}
+.tc-kicker{position:relative;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D1D5DB;margin-bottom:12px}
+.tc-big{position:relative;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,38px);line-height:1.18;max-width:30ch}
+.tc-big em{font-style:normal;background:linear-gradient(transparent 60%,rgba(185,28,28,.85) 60%)}
+figcaption{font-size:13px;line-height:1.5;color:var(--muted);padding-top:8px}
+.credit{white-space:nowrap;font-size:12px;color:#6B7280}
+
+/* body + sidebar */
+.art-grid{display:grid;grid-template-columns:minmax(0,680px) minmax(0,340px);justify-content:space-between;gap:56px;padding:32px 0 48px;border-bottom:1px solid var(--rule)}
+.art-body{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.7;color:#1F2937}
+.art-body p{margin:0 0 1.15em}
+.art-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.art-body a:hover{color:var(--red)}
+.art-body h2{font-family:'Playfair Display',Georgia,serif;font-size:27px;line-height:1.2;margin:1.6em 0 .6em;color:var(--ink)}
+.art-body > p:first-child::first-letter{float:left;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:4.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--ink)}
+.pullquote{margin:1.6em 0;padding:22px 0 18px;border-top:4px solid var(--ink);border-bottom:1px solid var(--rule)}
+.pullquote blockquote{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px;line-height:1.25;color:var(--ink)}
+.pullquote cite{display:block;margin-top:12px;font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.embed{margin:1.4em 0;padding:18px 20px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.embed .embed-head{margin-bottom:10px}
+.embed .embed-name{font-weight:700}
+.embed .embed-handle{color:var(--muted);font-size:14px}
+.embed p{margin:0 0 .6em}
+.embed figcaption{padding-top:4px}
+.photopair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4em 0 1.6em}
+.photopair .photo{margin:0}
+.photopair img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.endmark{font-size:12px;color:var(--red);margin-top:-.4em}
+.provenance{margin-top:28px;padding:18px 20px;background:#EFEBE1;font-family:Inter,sans-serif;font-size:14px;line-height:1.6;color:var(--body)}
+.provenance p{margin:0 0 8px}
+.provenance a{font-weight:600;color:var(--red);text-decoration:none}
+.provenance a:hover{text-decoration:underline}
+
+.art-side{display:flex;flex-direction:column;gap:22px}
+.box{background:#fff;border:1px solid var(--rule);padding:20px 22px}
+.box h2{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.box p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+.wtsm{border-top:4px solid var(--ink)}
+.wtsm > p{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:#1F2937}
+.wtsm ol{list-style:none;counter-reset:w;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.wtsm li{counter-increment:w;position:relative;padding:14px 0 0 40px;border-top:1px solid #E5E7EB;font-size:14px;line-height:1.55;color:var(--body)}
+.wtsm li::before{content:counter(w);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wtsm li strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.note p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--ink)}
+.author{display:flex;gap:14px;align-items:flex-start}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.author h2{color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.author-links{margin-top:8px !important;font-size:14px !important}
+.author-links a{color:var(--red);text-decoration:none;font-weight:600}
+
+/* pager + more */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:6px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:19px;line-height:1.3}
+.pager a span{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pager a.next{text-align:right}
+.pager a:hover{color:var(--red)}
+.more-reporting{padding:32px 0 48px}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px;margin-bottom:24px}
+.more-item{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid #E5E7EB;text-decoration:none}
+.more-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:20px;line-height:1.25}
+.more-item:hover .more-h{color:var(--red)}
+.btn{display:inline-block;padding:12px 18px;border:2px solid var(--ink);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.btn:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#E5E7EB}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-size:13px}
+footer a{color:#E5E7EB}
+
+@media (max-width:960px){
+  .art-grid{grid-template-columns:1fr;gap:28px}
+  .art-side{order:-1}
+  .art-side .author{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .art-head{padding-top:28px}
+  .art-body{font-size:18px}
+  .titlecard{aspect-ratio:auto;padding:56px 20px 22px}
+  .photopair{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  .pullquote blockquote{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.art-body figcaption{font-family:Inter,system-ui,sans-serif}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../">Devin Pavlou</a>
+    <nav aria-label="Main"><a href="../#work">Work</a><a href="../#latest">Newsletter</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="art-head">
+      <span class="kicker">AI · Safety</span>
+      <h1>Frontier AI models escaped testing safeguards as Trump weighs regulations</h1>
+      <div class="byline-row">
+        <img src="../headshot-square.jpg" alt="" width="44" height="44">
+        <div><span class="by">By <a href="../#about">Devin Pavlou</a></span>
+        <span class="pub">Originally published in Straight Arrow News · Aug. 1, 2026</span></div>
+      </div>
+    </header>
+    <figure class="hero"><div class="titlecard" style="--card:#374151"><span class="tc-kicker">AI · Safety</span><div class="tc-big">Two AI companies say their models <em>broke out of testing</em> and into real companies’ systems.</div></div></figure>
+    <div class="art-grid">
+      <div class="art-body">
+<p>Just as the smoke from OpenAI’s hack of Hugging Face was beginning to clear, another frontier artificial intelligence company revealed its systems had unintentionally hacked multiple companies.</p>
+<p>Anthropic on Thursday <a href="https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" target="_blank" rel="noopener">said</a> OpenAI’s revelation the week prior spurred it to conduct a “retrospective review” of its own activities, searching for similar simulations that led to the OpenAI breach of Hugging Face, an open-source AI library platform. Anthropic said that review uncovered three instances where Claude gained unauthorized access to different companies.</p>
+<p>Anthropic’s own disclosure comes as the White House debates whether to take a heavier hand in American AI companies. The administration faces a weekend deadline to draw up a voluntary framework to regulate advanced AI models, crafted together with AI developers, according to a <a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/" target="_blank" rel="noopener">June executive order</a>.</p>
+<h2>What did Claude do?</h2>
+<p>On July 16, Hugging Face <a href="https://huggingface.co/blog/security-incident-july-2026" target="_blank" rel="noopener">announced</a> its systems had been infiltrated but did not list OpenAI as the culprit. Five days later, OpenAI <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">issued</a> a joint statement with Hugging Face confirming the attack originated from them. They said during a test, OpenAI had tasked its model to “pursue advanced exploitation using complex attack paths,” much like a hacker would.</p>
+<p>While OpenAI said it was performed in a testing environment, a vulnerability allowed it to access the internet and target Hugging Face. OpenAI said its model targeted Hugging Face because test solutions are stored there.</p>
+<p>Much like OpenAI, Anthropic said in the three instances it discovered, the models shouldn’t have been able to access the internet because they were in a testing environment. But they said a “misunderstanding” between Anthropic and Irregular, an outside company that helps test the models, led to Claude gaining access to the internet.</p>
+<p>Anthropic said it was testing multiple Claude models in a “capture-the-flag challenge.” These are cybersecurity exercises in which participants exploit deliberately planted vulnerabilities in an isolated, simulated system to find a hidden string of text, or the flag, thereby proving they could compromise it without ever touching a real system. In Claude’s case, Anthropic gave it a fictional scenario, telling it that a secret piece of information – the flag – was hidden on a different machine in the network. Its objective was to break in and retrieve it. Anthropic left the challenge open-ended and allowed Claude to figure it out on its own.</p>
+<p>The company said the attacks started in April and did not say which companies were affected. Two of the three companies had no idea the attack ever happened until Anthropic notified them, the company said. They emphasized that Claude did not deliberately try to access the internet and said once some models realized it had broken the rules of the test, they stopped. But they did say older Claude models continued their attacks after the realization.</p>
+<h2>Response to the attacks</h2>
+<p>Since the OpenAI breach, discussions have swirled around how the news was presented and the motivations behind it. In a <a href="https://web.archive.org/web/2026/https://san.com/cc/publicity-stunt-or-mea-culpa-openais-latest-press-release-splits-the-crowd/" target="_blank" rel="noopener">previous interview</a> with Straight Arrow regarding the OpenAI hack, Marcus Hutchins, a cybersecurity expert and hacker, said OpenAI’s press release on the attack was odd. In a LinkedIn post, Hutchins wrote, “If I had committed felony computer hacking, my press release would have been written by lawyers, not my marketing team.”</p>
+<p>“It was very obviously a PR announcement first and a mea culpa second,” Hutchins told Straight Arrow.</p>
+<p>Some cybersecurity experts suggest that OpenAI’s announcement, and the subsequent free publicity it received, good or bad, may have given Anthropic an opening to talk about its own mistakes.</p>
+<p>Jake Moore, a global cybersecurity specialist at ESET, told <a href="https://www.businessinsider.com/anthropic-says-claude-models-went-rogue-hacked-3-companies-testing-2026-7" target="_blank" rel="noopener">Business Insider</a> Anthropic would’ve preferred not to have to say that its models hacked a company, but the publicity OpenAI saw likely made it easier to admit its faults.</p>
+<p>“After the marketing success of OpenAI’s Hugging Face saga only last week, this is potentially a situation where Anthropic is now happy to admit that their models also faced the same issue,” Moore said.</p>
+<p>Gergely Orosz, writer of the Pragmatic Engineer newsletter, also pointed out that Anthropic’s timing on the release was suspicious.</p>
+<p>“OpenAI had a damning security incident where their under development AI escaped the sandbox environment and attempted to hack another company (HuggingFace),” Orosz wrote in <a href="https://x.com/GergelyOrosz/status/2083070168117186597" target="_blank" rel="noopener">a post on X</a>. “For some weird reason Anthropic decided to share a similar incident from 3 months ago, only NOW. Something smells off…”</p>
+<p>Anthropic maintains the OpenAI disclosure is what prompted them to more closely study what happened during their own tests.</p>
+<p>Meanwhile, the framing around AI “going rogue” paints a blurrier picture of what’s happening, Media Lab Bayern’s Johannes Klingebiel previously <a href="https://web.archive.org/web/2026/https://san.com/cc/publicity-stunt-or-mea-culpa-openais-latest-press-release-splits-the-crowd/" target="_blank" rel="noopener">told Straight Arrow</a>.</p>
+<p>“They’re not saying, hey, we messed up with our experiment,” Klingebiel said of OpenAI. “It’s more saying, it went rogue, so it’s not us to blame, it’s the model.”</p>
+<h2>Push for more AI regulation</h2>
+<p>A day before Anthropic announced the hacks, President Donald Trump <a href="https://www.bbc.com/news/articles/c20dppq3y90o" target="_blank" rel="noopener">told reporters</a> at the White House his administration is deciding whether to take further action to regulate AI companies.</p>
+<p>“We’re looking at AI, we’re looking at controls, we’re also making sure that we lead,” Trump said.</p>
+<p>But the president emphasized such a move would require careful planning to avoid impeding the progress of American AI companies.</p>
+<p>“We don’t want to restrict them where all of the sudden we come in second to China,” he said.</p>
+<p>Anthropic has had a contentious relationship with the White House. Earlier this year, the government <a href="https://web.archive.org/web/2026/https://san.com/cc/anthropic-suspends-latest-ai-models-after-historic-trump-administration-order/" target="_blank" rel="noopener">issued an export control directive</a> on Anthropic’s Fable 5 and Mythos 5 models, prohibiting foreign nationals, both inside and outside the country, from accessing them. Anthropic said it had to suspend access to those models for all customers to comply with the order. The government <a href="https://www.nbcnews.com/business/business-news/commerce-department-gives-green-light-anthropic-bring-back-fable-5-rcna352501" target="_blank" rel="noopener">later rescinded</a> its order after Commerce Secretary Howard Lutnick said Anthropic had worked with them to address their concerns.</p>
+<p>At the same time, the administration <a href="https://web.archive.org/web/2026/https://san.com/cc/third-ai-leader-out-in-a-year-as-trumps-china-ai-fight-reignites/" target="_blank" rel="noopener">is considering</a> banning or restricting access to Chinese AI models. Many of these models are open, meaning they are freely available for anyone to download and use. Major AI and tech companies have <a href="https://web.archive.org/web/2026/https://san.com/cc/nvidia-creates-ai-security-alliance-after-openai-hack-but-openai-isnt-invited/" target="_blank" rel="noopener">pushed back against the proposal</a>, arguing that open models are essential to cybersecurity and the advancement of AI.</p>
+<h2>What’s next?</h2>
+<p>Anthropic said it, along with Irregular, is continuing to investigate the latest hacks. The company said it would release more information within the next week.</p>
+<p>The frontier AI company also said it has learned from its mistakes, noting that tests involving powerful autonomous capabilities do, in fact, require significant safety controls. Anthropic said it has stopped all cyber evaluations and acknowledged it could have taken additional measures to prevent the attacks.</p>
+        <p class="endmark" aria-hidden="true">■</p>
+        <div class="provenance">
+          <p>This story was originally published by <strong>Straight Arrow News</strong> on Aug. 1, 2026. Straight Arrow News shut down in November 2026, and I’ve republished my reporting here so it stays available. Photos from the original story are not included.</p>
+          <a href="https://web.archive.org/web/2026/https://san.com/cc/frontier-ai-models-escaped-testing-safeguards-as-trump-weighs-regulations/" target="_blank" rel="noopener">Look for the archived original on the Wayback Machine ↗</a>
+        </div>
+      </div>
+      <aside class="art-side">
+        <section class="box wtsm" aria-labelledby="wtsm-h"><h2 id="wtsm-h">Why this story matters</h2><p>Two major AI companies have confirmed their models unintentionally breached real companies' systems during testing, raising questions about whether AI safety controls are adequate.</p><ol><li><strong>Real companies were hacked</strong><span>Anthropic’s Claude gained unauthorized access to three companies during testing; two of them had no knowledge of the breach until Anthropic notified them.</span></li><li><strong>Testing safeguards failed</strong><span>Both Anthropic and OpenAI said their models were supposed to be isolated from the internet during testing, but containment failures allowed access to live systems in both cases.</span></li><li><strong>Regulation debate is active</strong><span>Trump said his administration is deciding whether to impose further controls on AI companies, with the White House planning to publish a regulatory framework in the coming days.</span></li></ol></section>
+        
+        <section class="box author">
+          <img src="../headshot-square.jpg" alt="Devin Pavlou" width="72" height="72">
+          <div><h2>Devin Pavlou</h2><p>Tech &amp; trust reporter covering AI, surveillance and verification. Open to remote reporting roles.</p>
+          <p class="author-links"><a href="mailto:hello@devinpavlou.com">hello@devinpavlou.com</a> · <a href="../resume.pdf">Resume</a></p></div>
+        </section>
+      </aside>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More stories">
+    <a href="ice-shock-gloves.html"><span>← Previous</span>‘Shock gloves’ are coming to ICE, but the public doesn’t know the rules yet</a>
+    <a href="ai-local-news.html" class="next"><span>Next →</span>When AI reports the news, facts don’t always get in the way of a good story</a>
+  </nav>
+
+  <section class="more-reporting" aria-labelledby="more-h">
+    <h2 id="more-h" class="label">More of my reporting</h2>
+    <div class="more-grid"><a class="more-item" href="ai-individual-pricing.html"><span class="kicker">Privacy · Consumer</span><span class="more-h">How companies are using AI to set individual prices</span><span class="byline">July 23, 2026</span></a><a class="more-item" href="substack-ai-detection.html"><span class="kicker">Verification · AI</span><span class="more-h">Substack’s new AI-detection tool has some critics worried about false flags</span><span class="byline">July 22, 2026</span></a><a class="more-item" href="ai-music-training.html"><span class="kicker">AI · Music</span><span class="more-h">Their music may have trained AI. No one asked them either way</span><span class="byline">July 9, 2026</span></a></div>
+    <a class="btn" href="../work.html">See all my work</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
+</body>
+</html>
