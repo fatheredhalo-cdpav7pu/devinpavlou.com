@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic suspends latest AI models after historic Trump administration order · Devin Pavlou</title>
+<meta name="description" content="The U.S. government ordered Anthropic to cut off foreign nationals from its two newest AI models, forcing the company to disable them for all users worldwide, including paying subscribers who had just gained access days earlier.">
+<meta property="og:title" content="Anthropic suspends latest AI models after historic Trump administration order">
+<meta property="og:description" content="The U.S. government ordered Anthropic to cut off foreign nationals from its two newest AI models, forcing the company to disable them for all users worldwide, including paying subscribers who had just gained access days earlier.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://devinpavlou.com/headshot-square.jpg">
+<meta property="og:url" content="https://devinpavlou.com/stories/anthropic-models-suspended.html">
+<link rel="canonical" href="https://devinpavlou.com/stories/anthropic-models-suspended.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23111827'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff' text-anchor='middle'>DP</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--body:#374151;--muted:#4B5563;--rule:#D6D1C4;--red:#B91C1C;--hl:#FDE68A;--bg:#F6F3EC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.label{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.byline{font-size:13px;color:var(--muted)}
+
+/* top bar */
+.topbar{background:var(--ink);color:#F9FAFB;border-bottom:3px double #F9FAFB}
+.topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:14px;padding-bottom:14px}
+.brand{color:#fff;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:24px}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.topbar nav a{color:#E5E7EB;text-decoration:none}
+.topbar a:hover{color:#FCA5A5}
+
+/* headline block */
+.art-head{max-width:880px;padding:40px 0 24px;display:flex;flex-direction:column;gap:14px}
+.art-head h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(32px,4.6vw,52px);line-height:1.08;letter-spacing:-.005em}
+.byline-row{display:flex;align-items:center;gap:12px;padding-top:6px}
+.byline-row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.byline-row .by{display:block;font-weight:700;font-size:15px}
+.byline-row .by a{text-decoration:none;border-bottom:2px solid var(--rule)}
+.byline-row .by a:hover{border-color:var(--red)}
+.byline-row .pub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* hero */
+.hero{margin:0 0 8px}
+.hero .heroart{display:block;width:100%;height:auto;max-height:520px;aspect-ratio:16/9}
+.hero.photo img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover}
+.titlecard{position:relative;aspect-ratio:3/1;min-height:240px;background:var(--card,#111827);color:#F9FAFB;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;overflow:hidden}
+.titlecard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.6px);background-size:10px 10px}
+.tc-kicker{position:relative;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#D1D5DB;margin-bottom:12px}
+.tc-big{position:relative;font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,38px);line-height:1.18;max-width:30ch}
+.tc-big em{font-style:normal;background:linear-gradient(transparent 60%,rgba(185,28,28,.85) 60%)}
+figcaption{font-size:13px;line-height:1.5;color:var(--muted);padding-top:8px}
+.credit{white-space:nowrap;font-size:12px;color:#6B7280}
+
+/* body + sidebar */
+.art-grid{display:grid;grid-template-columns:minmax(0,680px) minmax(0,340px);justify-content:space-between;gap:56px;padding:32px 0 48px;border-bottom:1px solid var(--rule)}
+.art-body{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.7;color:#1F2937}
+.art-body p{margin:0 0 1.15em}
+.art-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
+.art-body a:hover{color:var(--red)}
+.art-body h2{font-family:'Playfair Display',Georgia,serif;font-size:27px;line-height:1.2;margin:1.6em 0 .6em;color:var(--ink)}
+.art-body > p:first-child::first-letter{float:left;font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:4.1em;line-height:.82;padding:.06em .1em 0 0;color:var(--ink)}
+.pullquote{margin:1.6em 0;padding:22px 0 18px;border-top:4px solid var(--ink);border-bottom:1px solid var(--rule)}
+.pullquote blockquote{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px;line-height:1.25;color:var(--ink)}
+.pullquote cite{display:block;margin-top:12px;font-family:Inter,sans-serif;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.embed{margin:1.4em 0;padding:18px 20px;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.55}
+.embed .embed-head{margin-bottom:10px}
+.embed .embed-name{font-weight:700}
+.embed .embed-handle{color:var(--muted);font-size:14px}
+.embed p{margin:0 0 .6em}
+.embed figcaption{padding-top:4px}
+.photopair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4em 0 1.6em}
+.photopair .photo{margin:0}
+.photopair img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.endmark{font-size:12px;color:var(--red);margin-top:-.4em}
+.provenance{margin-top:28px;padding:18px 20px;background:#EFEBE1;font-family:Inter,sans-serif;font-size:14px;line-height:1.6;color:var(--body)}
+.provenance p{margin:0 0 8px}
+.provenance a{font-weight:600;color:var(--red);text-decoration:none}
+.provenance a:hover{text-decoration:underline}
+
+.art-side{display:flex;flex-direction:column;gap:22px}
+.box{background:#fff;border:1px solid var(--rule);padding:20px 22px}
+.box h2{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.box p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+.wtsm{border-top:4px solid var(--ink)}
+.wtsm > p{font-family:'Source Serif 4',Georgia,serif;font-size:17px;color:#1F2937}
+.wtsm ol{list-style:none;counter-reset:w;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.wtsm li{counter-increment:w;position:relative;padding:14px 0 0 40px;border-top:1px solid #E5E7EB;font-size:14px;line-height:1.55;color:var(--body)}
+.wtsm li::before{content:counter(w);position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.wtsm li strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.note p{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;line-height:1.45;color:var(--ink)}
+.author{display:flex;gap:14px;align-items:flex-start}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.author h2{color:var(--ink);letter-spacing:.06em;margin-bottom:6px}
+.author-links{margin-top:8px !important;font-size:14px !important}
+.author-links a{color:var(--red);text-decoration:none;font-weight:600}
+
+/* pager + more */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.pager a{display:flex;flex-direction:column;gap:6px;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:19px;line-height:1.3}
+.pager a span{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.pager a.next{text-align:right}
+.pager a:hover{color:var(--red)}
+.more-reporting{padding:32px 0 48px}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px;margin-bottom:24px}
+.more-item{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid #E5E7EB;text-decoration:none}
+.more-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:20px;line-height:1.25}
+.more-item:hover .more-h{color:var(--red)}
+.btn{display:inline-block;padding:12px 18px;border:2px solid var(--ink);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.btn:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#E5E7EB}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;font-size:13px}
+footer a{color:#E5E7EB}
+
+@media (max-width:960px){
+  .art-grid{grid-template-columns:1fr;gap:28px}
+  .art-side{order:-1}
+  .art-side .author{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .art-head{padding-top:28px}
+  .art-body{font-size:18px}
+  .titlecard{aspect-ratio:auto;padding:56px 20px 22px}
+  .photopair{grid-template-columns:1fr}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  .pullquote blockquote{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.art-body figcaption{font-family:Inter,system-ui,sans-serif}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../">Devin Pavlou</a>
+    <nav aria-label="Main"><a href="../#work">Work</a><a href="../#latest">Newsletter</a><a href="../#about">About</a><a href="../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="art-head">
+      <span class="kicker">AI · Security</span>
+      <h1>Anthropic suspends latest AI models after historic Trump administration order</h1>
+      <div class="byline-row">
+        <img src="../headshot-square.jpg" alt="" width="44" height="44">
+        <div><span class="by">By <a href="../#about">Devin Pavlou</a></span>
+        <span class="pub">Originally published in Straight Arrow News · June 13, 2026</span></div>
+      </div>
+    </header>
+    <figure class="hero"><div class="titlecard" style="--card:#1E3A5F"><span class="tc-kicker">AI · Security</span><div class="tc-big">A federal order took Anthropic’s two newest models offline for everyone.</div></div></figure>
+    <div class="art-grid">
+      <div class="art-body">
+<p>Claude users hoping to continue testing out the app’s latest artificial intelligence models, Fable and Mythos, are starting their weekends upset after the U.S. government ordered the company to suspend access.</p>
+<p>On Friday, the U.S. government issued an export control directive suspending all access to Anthropic’s Fable 5 and Mythos 5 models by any foreign national inside or outside the U.S. This included Anthropic’s own employees. <a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">The company said</a> that in order to comply with the order, it would have to suspend access to the models to all customers.</p>
+<p>The order couldn’t have come at a worse time for the company, as it just filed paperwork for a proposed initial public offering of its common stock. Investors are watching as other major AI companies, like SpaceX and OpenAI, have also announced their IPO ambitions.</p>
+<h2>Why did the government block Mythos?</h2>
+<p>Anthropic said the government’s order did not specify the national security concern. But the company said it believes the Trump administration became aware of a way people can bypass security protocols on the Fable 5 model. Anthropic described the vulnerabilities as “previously known” and “minor.”</p>
+<p>“These vulnerabilities all appear relatively simple, and we have found that other publicly-available models are able to discover them as well without requiring a bypass,” the company wrote in a blog post.</p>
+<p>The company said it was deliberate with how it released Fable and Mythos, even providing major corporations and the government with early access to the model to test its usage.</p>
+<p>Anthropic said its team instituted “strong safeguards” that reduce the likelihood that people can misuse Fable for tasks related to cybersecurity. It said its safeguards were so robust that “many users have complained that they are overly broad.”</p>
+<p>Company officials said no one has been able to find a universal method to “jailbreak,” or break through those safeguards, which would unblock a large array of cyber capabilities.</p>
+<p><a href="https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security" target="_blank" rel="noopener">According to Axios</a>, Commerce Secretary Howard Lutnick sent a letter to Anthropic CEO Dario Amodei on Friday, telling him that the models would be subject to export controls to any location outside the U.S. and to all foreigners within the country.</p>
+<p>The outlet said that the administration had tried to get Anthropic to pause the models’ release but was unsuccessful. An official told Axios that the model would remain locked until the U.S. government’s national security apparatus is stronger. They said that it could take a few weeks.</p>
+<h2>Bad timing for Anthropic</h2>
+<p>Less than two weeks before this order came out, Anthropic filed to go public after closing a $65 billion financing round that valued the company at nearly $1 trillion.</p>
+<p>The new order <a href="https://fortune.com/2026/06/13/anthropic-disables-fable-mythos-export-controls-national-security-threat/" target="_blank" rel="noopener">could hurt</a> that deal as the regulatory uncertainty could become a product risk for investors. The export control decision could make investors less enthusiastic about the prospect and cause them to question whether Anthropic can stay at the bleeding-edge of AI development.</p>
+<p>Politics may also be playing a role in the decision, since several members of the Trump administration have said Anthropic is “woke” and “leftist.”</p>
+<h2>Anthropic’s history with the Trump admin</h2>
+<p>It’s ironic for Anthropic, which prides itself on being the more ethical AI company, to be the only AI company subject to government regulations on what it releases.</p>
+<p>The company’s ethics even got it into a fight with the U.S. military after it refused to give the Pentagon full control over its AI models, citing its own rules on AI weapons use. This caused the military to blacklist Anthropic and prohibit any companies connected with the U.S. government from accessing it.</p>
+<p>While complying with the order and <a href="https://darioamodei.com/post/policy-on-the-ai-exponential" target="_blank" rel="noopener">previously agreeing</a> that the government should be able to block unsafe deployments, they disagree with the Trump administration. Officials said that if the government used the same reasoning for all major AI companies, “it would essentially halt all new model deployments for all frontier model providers.”</p>
+<p>“As we have stated publicly, we believe the government should have the ability to block unsafe deployments, as part of a statutory process that is transparent, fair, clear, and grounded in technical facts,” Anthropic said. “This action does not adhere to those principles.”</p>
+        <p class="endmark" aria-hidden="true">■</p>
+        <div class="provenance">
+          <p>This story was originally published by <strong>Straight Arrow News</strong> on June 13, 2026. Straight Arrow News shut down in November 2026, and I’ve republished my reporting here so it stays available. Photos from the original story are not included.</p>
+          <a href="https://web.archive.org/web/2026/https://san.com/cc/anthropic-suspends-latest-ai-models-after-historic-trump-administration-order/" target="_blank" rel="noopener">Look for the archived original on the Wayback Machine ↗</a>
+        </div>
+      </div>
+      <aside class="art-side">
+        <section class="box wtsm" aria-labelledby="wtsm-h"><h2 id="wtsm-h">Why this story matters</h2><p>The U.S. government ordered Anthropic to cut off foreign nationals from its two newest AI models, forcing the company to disable them for all users worldwide, including paying subscribers who had just gained access days earlier.</p><ol><li><strong>Paid access cut without warning</strong><span>Subscribers who upgraded plans specifically to use Fable 5 lost access within days of launch, with no announced timeline for restoration and no confirmed refund policy.</span></li><li><strong>Citizenship may gate AI access</strong><span>According to a former White House official cited in reporting, the directive’s scope suggests users may eventually need to prove citizenship to access Anthropic’s most advanced models.</span></li><li><strong>Government can pull commercial AI</strong><span>This marks the first documented instance of the U.S. government forcing a major AI company to take a publicly deployed model offline, establishing that frontier AI tools can be revoked by federal order at any time.</span></li></ol></section>
+        
+        <section class="box author">
+          <img src="../headshot-square.jpg" alt="Devin Pavlou" width="72" height="72">
+          <div><h2>Devin Pavlou</h2><p>Tech &amp; trust reporter covering AI, surveillance and verification. Open to remote reporting roles.</p>
+          <p class="author-links"><a href="mailto:hello@devinpavlou.com">hello@devinpavlou.com</a> · <a href="../resume.pdf">Resume</a></p></div>
+        </section>
+      </aside>
+    </div>
+  </article>
+
+  <nav class="pager" aria-label="More stories">
+    <a href="nsa-ai-hack-claim.html"><span>← Previous</span>No, the NSA wasn’t hacked by AI. Here’s what actually happened</a>
+    <a href="chatbot-simulation.html" class="next"><span>Next →</span>Researchers put chatbots in a simulation. Grok ended the world in 4 days</a>
+  </nav>
+
+  <section class="more-reporting" aria-labelledby="more-h">
+    <h2 id="more-h" class="label">More of my reporting</h2>
+    <div class="more-grid"><a class="more-item" href="nsa-ai-hack-claim.html"><span class="kicker">Verification · AI</span><span class="more-h">No, the NSA wasn’t hacked by AI. Here’s what actually happened</span><span class="byline">June 22, 2026</span></a><a class="more-item" href="anthropic-blacklisting.html"><span class="kicker">AI · Courts</span><span class="more-h">How the government’s case for blacklisting Anthropic fell apart</span><span class="byline">Aug. 28, 2026</span></a><a class="more-item" href="frontier-ai-escape.html"><span class="kicker">AI · Safety</span><span class="more-h">Frontier AI models escaped testing safeguards as Trump weighs regulations</span><span class="byline">Aug. 1, 2026</span></a></div>
+    <a class="btn" href="../#work">See all my work</a>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Devin Pavlou</span><a href="../">devinpavlou.com</a></div></footer>
+</body>
+</html>
