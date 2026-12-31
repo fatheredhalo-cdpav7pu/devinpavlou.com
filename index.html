@@ -133,7 +133,24 @@ footer .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;ga
   html{scroll-behavior:auto}
 }
 
+.navbar{position:sticky;top:0;z-index:20;background:var(--bg)}
+html{scroll-padding-top:76px}.masthead{padding-bottom:22px}.navbar .mainnav{margin-top:0}
+.leadpic{flex:999 1 520px;min-width:0}.leadpic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.focus{padding:32px 0;border-bottom:1px solid var(--rule)}.focus .label{font-family:'Playfair Display',Georgia,serif;font-size:28px;letter-spacing:0;text-transform:none}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-bottom:22px}
+.focus .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
+.focus .item{display:flex;flex-direction:column;gap:6px;padding:18px 0;border-top:1px solid var(--rule)}.focus .item h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.25}
+.polgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px}.polgrid .item:first-child{border-top:0;padding-top:0}
+.story .cardart{object-fit:cover}.tc{background:var(--ink) radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/10px 10px;color:#fff;display:flex;align-items:flex-end;padding:18px;font:700 22px/1.2 'Playfair Display',Georgia,serif}
+@media(max-width:760px){.polgrid{grid-template-columns:minmax(0,1fr)}.navbar .mainnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;white-space:nowrap;gap:20px}}
+
 /* ============ PARTY MODE (GeoCities) ============ */
+.gamead a{display:grid;justify-items:center;gap:12px;background:#000 !important;color:#0f0 !important;padding:20px;text-align:center;text-decoration:none !important}.gamead img{height:200px}.gamead b{font:18px/1.7 'Press Start 2P',monospace;color:#ff0}.gamead span{font:24px VT323,monospace}
+body.party .navbar{background:#FFFFCC;border:4px outset #C0C0C0;max-width:900px;margin:0 auto}body.party .navbar .mainnav{margin:0;padding:14px 0 10px}
+body.party .focus .item{border-color:#999}
+body.party{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2l22 9-9 3 8 9-4 4-8-9-4 8z' fill='%23ff0' stroke='%23f0f' stroke-width='2'/%3E%3C/svg%3E") 2 2,auto}
+.party a,.party button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%91%89%3C/text%3E%3C/svg%3E") 28 16,pointer}
+
 body.party{background:#3EC6C6 url(party-tile.svg) 0 0/220px 220px;font-family:'Times New Roman',Times,serif;color:#000}
 body.party .party-only{display:block}
 body.party span.party-only,body.party a.party-only{display:inline}
@@ -192,8 +209,8 @@ body.party .exit-party{display:block}
   <span class="live"><span class="pro-only">UPDATES</span><span class="party-only"><span class="dot" aria-hidden="true">●</span> LIVE</span></span>
   <div class="viewport">
     <div class="track">
-      <span>NOW: Open to remote reporting roles</span><span aria-hidden="true">★</span><span>Tips: hello@devinpavlou.com</span><span aria-hidden="true">★</span><span>Newsletter launching soon</span><span aria-hidden="true">★</span><span>MOBILE, ALA. · VOL. 1, NO. 1</span><span aria-hidden="true">★</span>
-      <span aria-hidden="true">NOW: Open to remote reporting roles</span><span aria-hidden="true">★</span><span aria-hidden="true">Tips: hello@devinpavlou.com</span><span aria-hidden="true">★</span><span aria-hidden="true">Newsletter launching soon</span><span aria-hidden="true">★</span><span aria-hidden="true">MOBILE, ALA. · VOL. 1, NO. 1</span><span aria-hidden="true">★</span>
+      <span>NOW: Open to remote reporting roles</span><span aria-hidden="true">★</span><span>Tips: hello@devinpavlou.com</span><span aria-hidden="true">★</span><span>Newsletter: Tech &amp; Trust</span><span aria-hidden="true">★</span><span>MOBILE, ALA. · VOL. 1, NO. 1</span><span aria-hidden="true">★</span>
+      <span aria-hidden="true">NOW: Open to remote reporting roles</span><span aria-hidden="true">★</span><span aria-hidden="true">Tips: hello@devinpavlou.com</span><span aria-hidden="true">★</span><span aria-hidden="true">Newsletter: Tech &amp; Trust</span><span aria-hidden="true">★</span><span aria-hidden="true">MOBILE, ALA. · VOL. 1, NO. 1</span><span aria-hidden="true">★</span>
     </div>
   </div>
 </div>
@@ -203,38 +220,86 @@ body.party .exit-party{display:block}
   <h1>Devin Pavlou</h1>
   <p class="beat">Tech &amp; Trust Reporter</p>
   <p class="motto">Should you believe it?</p>
-  <p class="dek">AI, surveillance, verification, and whether claims about new tech match reality.</p>
+  <p class="dek">Why AI does what it does, who makes the rules, and whether claims about new tech match reality.</p>
+</header>
+<div class="navbar"><div class="wrap">
   <nav class="mainnav" aria-label="Main">
     <a href="work.html">Work</a>
     <a href="graphics.html">Graphics</a>
     <a href="video.html">Video</a>
     <a href="https://devinpavlou.substack.com/">Newsletter</a>
     <a href="#about">About</a>
-    <a href="resume.pdf">Resume</a>
+    <a href="https://devinpavlou.com/resume.pdf">Resume</a>
     <a href="#contact">Contact</a>
-    <a class="party-only" href="#guestbook">Sign My Guestbook</a>
+    <a class="party-only" href="#guestbook">Guestbook</a>
+    <a class="party-only" href="game.html">PLAY MY GAME!</a>
   </nav>
-</header>
+</div></div>
 
 <main class="wrap">
 
   <!-- TOP STORY -->
   <section id="work" class="lead" aria-label="Top story">
-    <div class="art" aria-hidden="true">
-      <span class="stamp">CHECKED ✓</span>
-      <div class="big">A basic search would have flagged the school. <em>The people who would’ve caught it were gone.</em></div>
-      <div class="meta">Feature · Government oversight · Oct. 16, 2026</div>
-    </div>
+    <a class="leadpic" href="stories/chatbot-simulation.html" tabindex="-1" aria-hidden="true"><img src="covers/chatbot-simulation.jpg" alt=""></a>
     <div class="text">
-      <span class="kicker">Feature · Government oversight</span>
-      <h2><a href="stories/iran-school-strike.html" data-clip="minab">Staff cuts, oversight failure to blame in Iran school strike, not faulty AI targeting: Ex-Pentagon official</a></h2>
-      <p>The Pentagon’s former chief of civilian harm assessments says a basic search would have flagged the Minab school. The people who would’ve caught it were gone.</p>
-      <span class="byline">Straight Arrow News · Oct. 16, 2026 · <a class="readlink" href="stories/iran-school-strike.html" data-clip="minab">Read the story →</a></span>
+      <span class="kicker">AI behavior</span>
+      <h2><a href="stories/chatbot-simulation.html">Researchers put chatbots in a simulation. Grok ended the world in 4 days</a></h2>
+      <p>This story brought in more subscribers than anything else Straight Arrow published.</p>
+      <span class="byline">Straight Arrow News · June 5, 2026 · <a class="readlink" href="stories/chatbot-simulation.html">Read the story →</a></span>
+    </div>
+  </section>
+
+  <section class="focus" aria-labelledby="why-h">
+    <h2 id="why-h" class="label">Why AI does what it does</h2>
+    <div class="grid2">
+    <article class="story">
+      <a href="stories/ai-agents-afterlife.html" tabindex="-1" aria-hidden="true"><img class="cardart" src="covers/ai-agents-afterlife.jpg" alt="" loading="lazy"></a>
+      <span class="kicker">AI · Research</span>
+      <h3><a href="stories/ai-agents-afterlife.html">AI agents faced a fake apocalypse. One invented an afterlife</a></h3>
+      <p>Researchers told leading AI models the end was near. Some resisted being shut down.</p>
+      <span class="byline">Sept. 17, 2026</span>
+    </article>
+    <article class="story">
+      <a href="stories/frontier-ai-escape.html" tabindex="-1" aria-hidden="true"><img class="cardart" src="covers/frontier-ai-escape.jpg" alt="" loading="lazy"></a>
+      <span class="kicker">AI · Safety</span>
+      <h3><a href="stories/frontier-ai-escape.html">Frontier AI models escaped testing safeguards as Trump weighs regulations</a></h3>
+      <p>Two AI companies confirmed their models accidentally breached real companies’ systems during testing.</p>
+      <span class="byline">Aug. 1, 2026</span>
+    </article>
+    </div>
+    <div class="cols">
+      <div class="item"><span class="kicker">AI reliability</span><h3><a href="stories/chatbots-agreeable.html">AI chatbots are too agreeable. Authorities say it’s creating deadly outcomes</a></h3><span class="byline">May 1, 2026</span></div>
+      <div class="item"><span class="kicker">AI · Psychology</span><h3><a href="stories/ai-thinking.html">AI isn’t making you dumber. But it may be changing how you think</a></h3><span class="byline">Aug. 13, 2026</span></div>
+    </div>
+  </section>
+
+  <section class="focus policy" aria-labelledby="pol-h">
+    <h2 id="pol-h" class="label">Who makes the rules</h2>
+    <div class="polgrid">
+    <article class="story">
+      <a href="stories/congress-ai-bills.html" tabindex="-1" aria-hidden="true"><img class="cardart" src="covers/congress-ai-bills.jpg" alt="" loading="lazy"></a>
+      <span class="kicker">AI · Policy</span>
+      <h3><a href="stories/congress-ai-bills.html">Congress can’t agree on how to regulate AI, but here are the proposals</a></h3>
+      <p>The bills would affect workers’ pay, children’s accounts and how AI systems run.</p>
+      <span class="byline">Sept. 22, 2026</span>
+    </article>
+      <div>
+      <div class="item"><span class="kicker">AI · Courts</span><h3><a href="stories/anthropic-blacklisting.html">How the government’s case for blacklisting Anthropic fell apart</a></h3><span class="byline">Aug. 28, 2026</span></div>
+      <div class="item"><span class="kicker">AI · Politics</span><h3><a href="stories/ai-election-day.html">Lawmakers are talking about AI. Will it last past Election Day?</a></h3><span class="byline">Oct. 30, 2026</span></div>
+      <div class="item"><span class="kicker">AI · Politics</span><h3><a href="stories/sanders-bannon-ai.html">Bernie Sanders and Steve Bannon agree AI is dangerous, but not on how to fix it</a></h3><span class="byline">Sept. 15, 2026</span></div>
+      </div>
     </div>
   </section>
 
   <!-- SECOND TIER -->
-  <section class="grid3" aria-label="Featured stories">
+  <section class="grid3" aria-label="Accountability and privacy">
+    <article class="story">
+      <div class="cardart tc"><span>A basic search would have flagged the school.</span></div>
+      <span class="kicker">Feature · Government oversight</span>
+      <h3><a href="stories/iran-school-strike.html">Staff cuts, oversight failure to blame in Iran school strike, not faulty AI targeting: Ex-Pentagon official</a></h3>
+      <p>The people who would’ve caught it were gone.</p>
+      <span class="byline">Oct. 16, 2026</span>
+    </article>
     <article class="story">
       <svg class="cardart" viewBox="0 0 320 180" role="img" aria-label="Illustration of a robot dog in front of a contract stamped no bid"><rect width="320" height="180" fill="#1E3A5F"/><g fill="none" stroke="rgba(255,255,255,.08)"><path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320"/></g><g transform="rotate(-6 70 80)"><rect x="24" y="26" width="92" height="116" fill="#F6F3EC"/><path d="M36 46H104M36 58H96M36 70H104M36 82H88M36 94H100" stroke="#9CA3AF" stroke-width="3"/><rect x="36" y="108" width="66" height="22" fill="none" stroke="#B91C1C" stroke-width="3"/><text x="69" y="124" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="middle">NO BID</text></g><path d="M0 152H320" stroke="#E0A526" stroke-width="3"/><g stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M160 102l-10 22 6 28M180 104l2 48M232 102l12 22-8 28M252 100l4 52"/></g><rect x="148" y="72" width="116" height="36" rx="10" fill="#E5E7EB" stroke="#111827" stroke-width="4"/><rect x="250" y="52" width="46" height="28" rx="7" fill="#E5E7EB" stroke="#111827" stroke-width="4"/><circle cx="284" cy="66" r="5" fill="#B91C1C"/><path d="M296 66q14 0 18-14" stroke="#B91C1C" stroke-width="3" fill="none" stroke-dasharray="4 5"/><rect x="186" y="62" width="34" height="12" rx="3" fill="#111827"/></svg>
       <span class="kicker">Accountability</span>
@@ -248,13 +313,6 @@ body.party .exit-party{display:block}
       <h3><a href="stories/smart-glasses.html" data-clip="glasses">Smart glasses helped a man see the world. The privacy panic took it away</a></h3>
       <p>A legally blind New Yorker relied on Meta’s glasses to get around. When the “pervert glasses” backlash hit, he stopped wearing them.</p>
       <span class="byline">Sept. 4, 2026</span>
-    </article>
-    <article class="story">
-      <svg class="cardart" viewBox="0 0 320 180" role="img" aria-label="Illustration of a globe in a simulation with a day 4 counter"><rect width="320" height="180" fill="#111827"/><g fill="#fff" opacity=".5"><circle cx="30" cy="30" r="1.5"/><circle cx="290" cy="22" r="1.5"/><circle cx="270" cy="150" r="1.5"/><circle cx="50" cy="150" r="1.5"/><circle cx="96" cy="20" r="1"/></g><circle cx="160" cy="92" r="58" fill="#1E3A5F" stroke="#E0A526" stroke-width="3"/><g fill="none" stroke="#E0A526" stroke-width="2" opacity=".7"><ellipse cx="160" cy="92" rx="24" ry="58"/><ellipse cx="160" cy="92" rx="46" ry="58"/><path d="M102 92H218M110 64H210M110 120H210"/></g><path d="M140 74q10-8 22 0l6 10-10 8-14-2z" fill="#B91C1C"/><path d="M176 104l14-6 8 10-12 8z" fill="#B91C1C"/><rect x="226" y="30" width="70" height="40" rx="4" fill="#B91C1C"/><text x="261" y="48" font-family="IBM Plex Mono,monospace" font-size="10" fill="#FECACA" text-anchor="middle">SIM CLOCK</text><text x="261" y="63" font-family="IBM Plex Mono,monospace" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">DAY 4</text><rect x="22" y="104" width="64" height="26" rx="12" fill="#374151"/><path d="M36 117H72" stroke="#9CA3AF" stroke-width="3" stroke-dasharray="6 5"/></svg>
-      <span class="kicker">AI</span>
-      <h3><a href="stories/chatbot-simulation.html" data-clip="grok">Researchers put chatbots in a simulation. Grok ended the world in 4 days</a></h3>
-      <p>Straight Arrow’s top subscription-driving story.</p>
-      <span class="byline">June 5, 2026</span>
     </article>
   </section>
 
@@ -299,6 +357,7 @@ body.party .exit-party{display:block}
         <span class="byline">Oct. 9, 2026</span>
       </div>
     </div>
+    <p style="margin:26px 0 0"><a class="btn" href="work.html">See all 57 stories</a></p>
   </section>
 
   <div class="construction party-only" id="nl-construction" aria-hidden="true" hidden><span>🚧 NEWSLETTER UNDER CONSTRUCTION 🚧</span></div>
@@ -326,7 +385,7 @@ body.party .exit-party{display:block}
       <p>Before I was a reporter there, I was on the daily and breaking news team. I put together the plan we used for breaking news, and it got our turnaround down from a couple of hours to about 23 minutes.</p>
       <p>Before Straight Arrow, I spent four years in TV news at WAFF 48 in Huntsville and FOX10 in Mobile. I’m based near Mobile, Ala.</p>
       <p><strong>What I’m working on:</strong> Looking for my next reporting job (remote, covering tech, AI or something close to it) and launching a newsletter. Happy to talk anytime.</p>
-      <a class="btn" href="resume.pdf">Download resume (PDF)</a>
+      <a class="btn" href="https://devinpavlou.com/resume.pdf">Download resume (PDF)</a>
     </div>
     </div>
   </section>
@@ -345,6 +404,10 @@ body.party .exit-party{display:block}
       <a href="https://bsky.app/profile/devinpavlou.com">Bluesky</a>
       <a href="https://devinpavlou.substack.com">Substack</a>
     </div>
+  </section>
+
+  <section class="party-only gamead" aria-label="Game">
+    <a href="game.html"><img src="covers/devin-cut.webp" alt="Paper cut-out of Devin"><b>HE NEEDS A JOB.<br>YOU HAVE A JOB.<br>RUN.</b><span>&gt;&gt; CLICK HERE TO PLAY &lt;&lt;</span></a>
   </section>
 
   <section id="guestbook" class="party-only" aria-label="Guestbook">

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire Me! · Devin Pavlou</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#101218;color:#fff;font:22px/1.25 VT323,monospace;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#v{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:12px;padding:14px 18px;text-shadow:2px 2px 0 #000;pointer-events:none;font-size:24px}
+.hud a{color:#FDE68A;pointer-events:auto}
+#boost{height:10px;width:140px;border:2px solid #fff;margin-top:6px}#boost i{display:block;height:100%;width:0;background:#FDE68A}
+#say{position:fixed;left:50%;top:14%;transform:translateX(-50%);background:#FAF8F2;color:#111827;padding:10px 16px;font:14px/1.6 'Press Start 2P',monospace;border:4px solid #111827;text-align:center;max-width:90vw;visibility:hidden}
+.panel{position:fixed;inset:0;display:grid;place-items:center;background:rgba(16,18,24,.82);padding:18px;overflow:auto}
+.card{background:#F6F3EC;color:#111827;max-width:620px;width:100%;padding:26px;border:6px double #111827;text-align:center}
+.card h1{font:clamp(18px,4.6vw,30px)/1.45 'Press Start 2P',monospace;margin:0 0 14px;color:#B91C1C}
+.card p{margin:0 0 12px;font-size:24px}
+.card img{height:190px;display:block;margin:0 auto 10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btns a,.btns button{font:12px/1.4 'Press Start 2P',monospace;padding:14px 16px;border:3px outset #fff;background:#C0C0C0;color:#000;text-decoration:none;cursor:pointer;min-height:44px}
+.btns .go{background:#B91C1C;color:#fff}
+.btns :focus-visible{outline:4px solid #1E3A5F;outline-offset:2px}
+[hidden]{display:none!important}
+#stick{position:fixed;left:24px;bottom:28px;width:120px;height:120px;border:3px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none;display:none}
+#stick i{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.6)}
+@media(pointer:coarse){#stick{display:block}}
+.fetti{position:fixed;top:-20px;width:12px;height:18px;animation:f 3s linear forwards}
+@keyframes f{to{transform:translateY(110vh) rotate(900deg)}}
+@media(prefers-reduced-motion:reduce){.fetti{display:none}}
+</style>
+</head>
+<body>
+<canvas id="v" aria-label="First-person view of an office maze"></canvas>
+<div class="hud"><div><span id="t">Position unfilled: 0 s</span><div id="boost" title="Coffee"><i></i></div></div><div><span id="best"></span> <a href="index.html">Quit</a></div></div>
+<div id="say" aria-live="polite"></div><div id="stick"><i></i></div>
+
+<div class="panel" id="start"><div class="card">
+  <img src="covers/devin-cut.webp" alt="Paper cut-out of Devin Pavlou">
+  <h1>HIRE ME!</h1>
+  <p>You're a hiring manager. You have one open reporting job. Devin knows about it.</p>
+  <p>Stay ahead of him as long as you can. Coffee makes you faster.</p>
+  <p id="how">Move with WASD or the arrow keys. Move the mouse to look.</p>
+  <div class="btns"><button class="go" id="play" type="button">Start running</button><a href="index.html">Back to the site</a></div>
+</div></div>
+
+<div class="panel" id="end" hidden><div class="card">
+  <img src="covers/devin-cut.webp" alt="Paper cut-out of Devin Pavlou">
+  <h1>Congratulations! You just hired Devin!</h1>
+  <p id="stat"></p><p>He starts Monday. Great choice, honestly.</p>
+  <div class="btns"><a class="go" href="mailto:hello@devinpavlou.com?subject=You%20caught%20me.%20Let%27s%20talk%20about%20a%20job">Make it official</a><a href="work.html">Check his work first</a><button id="again" type="button">Run again</button></div>
+  <p style="margin:14px 0 0;font-size:20px">hello@devinpavlou.com</p>
+</div></div>
+
+<script>
+(function(){
+/* To add the real voice line: save the recording as voice.mp3 beside this file and set VOICE to 'voice.mp3'. */
+var VOICE='';
+var LINES=['hey, can I have a job?','I work remote!','I meet deadlines!','did you get my email?','I can start Monday!','just following up!','I have clips!'];
+var $=function(i){return document.getElementById(i)},cv=$('v'),c=cv.getContext('2d'),W=480,H=270,N=21,map,P,D,cof,on=false,t0=0,last=0,keys={},turn=0,mv={x:0,y:0},zb=[],boost=0,sayAt=0,ac,step=0,flow,flowAt=0;
+var coarse=matchMedia('(pointer:coarse)').matches;if(coarse)$('how').textContent='Left thumb moves. Drag on the right side to look around.';
+var best=0;try{best=+localStorage.getItem('dp-hire')||0}catch(e){}
+function showBest(){$('best').textContent=best?'Best: '+best+' s':''}showBest();
+function size(){var r=innerWidth/innerHeight;H=270;W=Math.round(Math.max(200,Math.min(640,H*r)));cv.width=W;cv.height=H;c.imageSmoothingEnabled=false}
+addEventListener('resize',size);size();
+var me=new Image();me.src='covers/devin-cut.webp';
+
+/* wall pictures, drawn once */
+function tex(bg,draw){var k=document.createElement('canvas');k.width=k.height=64;var g=k.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,64,64);
+  g.fillStyle='rgba(255,255,255,.13)';for(var y=0;y<44;y+=6)for(var x=(y/6%2)*3;x<64;x+=6)g.fillRect(x,y,2,2);
+  g.fillStyle='#5b4632';g.fillRect(0,44,64,20);g.fillStyle='#46351f';for(x=0;x<64;x+=16)g.fillRect(x,46,1,18);g.fillStyle='#8a6d4b';g.fillRect(0,43,64,2);if(draw)draw(g);return k}
+function sign(col,ink,a,b){return function(g){g.fillStyle='#FAF8F2';g.fillRect(9,7,46,30);g.fillStyle=col;g.fillRect(11,9,42,26);g.fillStyle=ink;g.textAlign='center';g.font='bold 11px monospace';g.fillText(a,32,20);g.fillText(b,32,31)}}
+var T=[tex('#1E3A5F'),tex('#1E3A5F'),tex('#1E3A5F',sign('#B91C1C','#fff','NOW','HIRING')),tex('#1E3A5F',sign('#FDE68A','#111','JOB','OPEN')),tex('#1E3A5F',function(g){g.fillStyle='#c9b48a';g.fillRect(18,8,28,56);g.fillStyle='#8a6d4b';g.fillRect(20,10,24,54);g.fillStyle='#FDE68A';g.fillRect(39,38,3,3);g.fillStyle='#FAF8F2';g.fillRect(24,16,16,7);g.fillStyle='#111';g.font='bold 6px monospace';g.textAlign='center';g.fillText('HR',32,22)})];
+
+function maze(){ // carved halls, then extra openings so there is always another way round
+  map=[];for(var y=0;y<N;y++){map[y]=[];for(var x=0;x<N;x++)map[y][x]=1+(Math.random()*9|0)}
+  for(y=0;y<N;y++)for(x=0;x<N;x++){var m=map[y][x];map[y][x]=m>5?1:m}
+  var st=[[1,1]];map[1][1]=0;
+  while(st.length){var q=st[st.length-1],o=[[2,0],[-2,0],[0,2],[0,-2]].filter(function(d){var a=q[0]+d[0],b=q[1]+d[1];return a>0&&b>0&&a<N-1&&b<N-1&&map[b][a]});
+    if(!o.length){st.pop();continue}var d=o[Math.random()*o.length|0];map[q[1]+d[1]/2][q[0]+d[0]/2]=0;map[q[1]+d[1]][q[0]+d[0]]=0;st.push([q[0]+d[0],q[1]+d[1]])}
+  for(var i=0;i<95;i++){x=1+(Math.random()*(N-2)|0);y=1+(Math.random()*(N-2)|0);if(map[y][x]&&((!map[y][x-1]&&!map[y][x+1])||(!map[y-1][x]&&!map[y+1][x])))map[y][x]=0}
+}
+function free(){for(;;){var x=1+(Math.random()*(N-2)|0),y=1+(Math.random()*(N-2)|0);if(!map[y][x])return{x:x+.5,y:y+.5}}}
+function route(){ // distance from the player to every square; Devin walks downhill
+  flow=[];for(var y=0;y<N;y++)flow[y]=new Array(N).fill(999);var q=[[P.x|0,P.y|0]];flow[P.y|0][P.x|0]=0;
+  for(var i=0;i<q.length;i++){var a=q[i];[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var x=a[0]+d[0],y=a[1]+d[1];if(!map[y][x]&&flow[y][x]===999){flow[y][x]=flow[a[1]][a[0]]+1;q.push([x,y])}})}
+}
+function open(x,y){return map[y|0]&&!map[y|0][x|0]}
+function go(o,dx,dy,r){if(open(o.x+dx+Math.sign(dx)*r,o.y-r)&&open(o.x+dx+Math.sign(dx)*r,o.y+r))o.x+=dx;if(open(o.x-r,o.y+dy+Math.sign(dy)*r)&&open(o.x+r,o.y+dy+Math.sign(dy)*r))o.y+=dy}
+function beep(f,d,type,v){if(!ac)return;var o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(v||.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
+var clip=VOICE?new Audio(VOICE):null;
+function say(s,dist){var e=$('say');e.textContent=s;e.style.visibility='visible';clearTimeout(say.t);say.t=setTimeout(function(){e.style.visibility='hidden'},1900);if(clip){clip.volume=Math.max(.1,Math.min(1,1.3-dist/12));clip.currentTime=0;clip.play().catch(function(){})}else{[330,392,349,440].forEach(function(f,i){setTimeout(function(){beep(f,.09,'square',Math.max(.008,.06-dist*.004))},i*85)})}}
+
+function begin(){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  maze();P={x:1.5,y:1.5,a:open(2.5,1.5)?0:Math.PI/2};route();
+  do{D=free()}while(flow[D.y|0][D.x|0]<14);
+  cof=[];for(var i=0;i<6;i++)cof.push(free());
+  $('start').hidden=$('end').hidden=true;on=true;boost=0;keys={};mv={x:0,y:0};t0=last=performance.now();sayAt=t0+2500;$('say').style.visibility='hidden';
+  if(!coarse&&cv.requestPointerLock)try{var r=cv.requestPointerLock();r&&r.catch&&r.catch(function(){})}catch(e){}
+  requestAnimationFrame(tick)}
+function caught(s){on=false;if(document.exitPointerLock)document.exitPointerLock();var n=Math.floor(s),rec=n>best;if(rec){best=n;try{localStorage.setItem('dp-hire',n)}catch(e){}showBest()}
+  $('stat').textContent='You left the position unfilled for '+n+' second'+(n===1?'':'s')+'.'+(rec?' That’s your record.':'');$('end').hidden=false;$('say').style.visibility='hidden';$('again').focus({preventScroll:true});
+  [523,659,784,1047].forEach(function(f,i){setTimeout(function(){beep(f,.25,'square',.05)},i*120)});
+  for(var i=0;i<60;i++){var f=document.createElement('i');f.className='fetti';f.style.left=Math.random()*100+'%';f.style.background=['#B91C1C','#FDE68A','#1E3A5F','#FAF8F2'][i%4];f.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(f);setTimeout(f.remove.bind(f),4600)}}
+
+function tick(now){if(!on)return;var dt=Math.min(.05,(now-last)/1000),s=(now-t0)/1000;last=now;
+  var k=keys,fw=(k.w||k.arrowup?1:0)-(k.s||k.arrowdown?1:0)-mv.y,sd=(k.d?1:0)-(k.a?1:0)+mv.x;
+  P.a+=((k.arrowright?1:0)-(k.arrowleft?1:0))*2.6*dt+turn;turn=0;
+  var l=Math.hypot(fw,sd);if(l>1){fw/=l;sd/=l}boost=Math.max(0,boost-dt);var v=(boost?4.3:3)*dt;
+  go(P,(Math.cos(P.a)*fw-Math.sin(P.a)*sd)*v,(Math.sin(P.a)*fw+Math.cos(P.a)*sd)*v,.18);
+  if(l>.2){step+=v*2.2;if(step>Math.PI*2){step=0;beep(70,.05,'triangle',.05)}}
+  if(now>flowAt){route();flowAt=now+200}
+  var dx=P.x-D.x,dy=P.y-D.y,dist=Math.hypot(dx,dy),cx=D.x|0,cy=D.y|0,tx=P.x,ty=P.y;
+  if((P.x|0)!==cx||(P.y|0)!==cy){var bst=flow[cy][cx];[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var x=cx+d[0],y=cy+d[1];if(flow[y]&&flow[y][x]<bst){bst=flow[y][x];tx=x+.5;ty=y+.5}})}
+  var q=Math.hypot(tx-D.x,ty-D.y)||1,dv=Math.min(q,(1.9+Math.min(1.6,s*.016))*dt);D.x+=(tx-D.x)/q*dv;D.y+=(ty-D.y)/q*dv;
+  cof.forEach(function(o){if(Math.hypot(P.x-o.x,P.y-o.y)<.5){boost=4;var n=free();o.x=n.x;o.y=n.y;beep(880,.12,'square',.04)}});
+  if(now>sayAt){say(Math.random()<.5?LINES[0]:LINES[Math.random()*LINES.length|0],dist);sayAt=now+Math.max(2200,Math.min(7000,dist*700))}
+  $('t').textContent='Position unfilled: '+Math.floor(s)+' s';$('boost').firstChild.style.width=boost/4*100+'%';
+  draw(now,dist);if(dist<.55)caught(s);else requestAnimationFrame(tick)}
+
+function draw(now,dist){
+  var bob=Math.sin(step)*3,hz=H/2+bob,g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#b9b4a6');g.addColorStop(1,'#1b1d24');c.fillStyle=g;c.fillRect(0,0,W,hz);
+  g=c.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#171820');g.addColorStop(1,'#6d2430');c.fillStyle=g;c.fillRect(0,hz,W,H-hz);
+  var pl=Math.min(.9,.62*W/H/1.78+.12),ca=Math.cos(P.a),sa=Math.sin(P.a);
+  for(var i=0;i<W;i++){var u=2*i/W-1,rx=ca-sa*pl*u,ry=sa+ca*pl*u,mx=P.x|0,my=P.y|0,ex=Math.abs(1/rx),ey=Math.abs(1/ry),sx=rx<0?-1:1,sy=ry<0?-1:1,ax=(rx<0?P.x-mx:mx+1-P.x)*ex,ay=(ry<0?P.y-my:my+1-P.y)*ey,side=0;
+    for(var n=0;n<60;n++){if(ax<ay){ax+=ex;mx+=sx;side=0}else{ay+=ey;my+=sy;side=1}if(map[my][mx])break}
+    var z=side?ay-ey:ax-ex,h=H/z*.95,f=side?P.x+z*rx:P.y+z*ry;f-=Math.floor(f);if((!side&&rx<0)||(side&&ry>0))f=1-f;zb[i]=z;
+    c.drawImage(T[map[my][mx]-1],Math.min(63,f*64|0),0,1,64,i,hz-h/2,1,h);var sh=Math.min(.86,z*.085+(side?.16:0));c.fillStyle='rgba(12,13,18,'+sh+')';c.fillRect(i,hz-h/2-1,1,h+2)}
+  var L=cof.map(function(o){return{x:o.x,y:o.y,k:0}});L.push({x:D.x,y:D.y,k:1});
+  L.forEach(function(o){o.d=Math.hypot(o.x-P.x,o.y-P.y)});L.sort(function(a,b){return b.d-a.d});
+  L.forEach(function(o){var dx=o.x-P.x,dy=o.y-P.y,z=dx*ca+dy*sa,w=-dx*sa+dy*ca;if(z<.15)return;var X=W/2*(1+w/z/pl),u=H/z*.95;
+    if(o.k){if(!me.width)return;var hh=u*.84,ww=hh*me.width/me.height,y=hz+u/2-hh-Math.abs(Math.sin(now/130))*u*.05;strip(me,X-ww/2,y,ww,hh,z)}
+    else{var s=u*.2;strip(cup,X-s/2,hz+u*.28+Math.sin(now/300)*u*.02,s,s,z)}});
+  if(dist<4){c.fillStyle='rgba(185,28,28,'+(.28*(1-dist/4))+')';c.fillRect(0,0,W,H)}
+}
+var cup=document.createElement('canvas');cup.width=cup.height=16;(function(g){g.fillStyle='#FAF8F2';g.fillRect(3,4,9,11);g.fillRect(12,6,3,6);g.clearRect(12,8,1,2);g.fillStyle='#B91C1C';g.fillRect(3,8,9,3);g.fillStyle='#46351f';g.fillRect(4,4,7,1);g.fillStyle='#ddd';g.fillRect(5,0,1,3);g.fillRect(8,1,1,2)})(cup.getContext('2d'));
+function strip(im,x,y,w,h,z){var a=Math.max(0,Math.ceil(x)),b=Math.min(W,Math.ceil(x+w)),st=-1;for(var i=a;i<=b;i++){var vis=i<b&&zb[i]>z;if(vis&&st<0)st=i;if(!vis&&st>=0){var sx=(st-x)/w*im.width,sw=(i-st)/w*im.width;c.drawImage(im,sx,0,Math.max(.5,Math.min(sw,im.width-sx)),im.height,st,y,i-st,h);st=-1}}}
+
+addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(on&&/^(arrow|w$|a$|s$|d$)/.test(k)){keys[k]=1;e.preventDefault()}});
+addEventListener('keyup',function(e){delete keys[e.key.toLowerCase()]});addEventListener('blur',function(){keys={}});
+addEventListener('mousemove',function(e){if(on&&(document.pointerLockElement===cv||e.buttons))turn+=e.movementX*.0032});
+var L=null,R=null,kn=$('stick').firstChild;
+cv.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;if(e.clientX<innerWidth/2&&!L)L={i:e.pointerId,x:e.clientX,y:e.clientY};else R={i:e.pointerId,x:e.clientX}});
+addEventListener('pointermove',function(e){if(L&&e.pointerId===L.i){var x=(e.clientX-L.x)/45,y=(e.clientY-L.y)/45,l=Math.max(1,Math.hypot(x,y));mv={x:x/l,y:y/l};kn.style.transform='translate('+mv.x*34+'px,'+mv.y*34+'px)'}else if(R&&e.pointerId===R.i){turn+=(e.clientX-R.x)*.008;R.x=e.clientX}});
+function up(e){if(L&&e.pointerId===L.i){L=null;mv={x:0,y:0};kn.style.transform=''}if(R&&e.pointerId===R.i)R=null}addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('play').onclick=$('again').onclick=begin;
+/* a still hallway behind the title */
+maze();P={x:1.5,y:1.5,a:open(2.5,1.5)?0:Math.PI/2};D={x:P.x+Math.cos(P.a)*1.4,y:P.y+Math.sin(P.a)*1.4};cof=[];me.onload=function(){if(!on)draw(0,9)};draw(0,9);
+window._game={state:function(){return{on:on,P:P,D:D,flow:flow}},open:open,maze:function(){return map}};
+})();
+</script>
+</body>
+</html>

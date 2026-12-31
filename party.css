@@ -1,0 +1,25 @@
+/* Party mode for every page except the homepage, which has its own copy */
+.topbar{position:sticky;top:0;z-index:20}
+html{scroll-padding-top:80px}
+.badge{border:2px outset #9CA3AF;background:#C0C0C0;color:#111827;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 8px;cursor:pointer}
+.exit-party{position:fixed;right:16px;bottom:16px;z-index:30;background:#C0C0C0;color:#000;border:3px outset #fff;font-family:'Press Start 2P',monospace;font-size:10px;padding:12px;cursor:pointer;display:none}
+.party .exit-party{display:block}
+body:not(.party) .party-only{display:none!important}
+body.party{--bg:#fff;--red:#C00000;background:#3EC6C6 url(party-tile.svg) 0 0/220px 220px;font-family:'Times New Roman',Times,serif;color:#000;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 2l22 9-9 3 8 9-4 4-8-9-4 8z' fill='%23ff0' stroke='%23f0f' stroke-width='2'/%3E%3C/svg%3E") 2 2,auto}
+.party a,.party button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%91%89%3C/text%3E%3C/svg%3E") 28 16,pointer}
+.party .topbar{background:#000080;border:4px ridge #C0C0C0}
+.party .brand{font-family:'Press Start 2P',monospace;font-size:15px;color:#FFFF00}
+.party .topbar nav{text-transform:none;letter-spacing:0;font:17px 'Comic Neue','Comic Sans MS',cursive}
+.party .topbar nav a{color:#00FF00;text-decoration:underline}
+.party main.wrap{background:#fff;border:4px outset #C0C0C0;margin:18px auto;padding:20px 24px;max-width:1080px}
+.party h1,.party h2,.party .w-h,.party .more-h,.party .tc-big,.party .pager a{font-family:'Comic Neue','Comic Sans MS',cursive!important}
+.party h1{color:#C00000;text-shadow:2px 2px 0 #FFFF00}
+.party h1::before{content:"✸ ";color:#FF9900}
+.party .kicker,.party .tc-kicker{font-family:VT323,monospace;font-size:20px;letter-spacing:.03em;color:#C000C0}
+.party .titlecard{background:#000080}.party .titlecard .tc-kicker{color:#0f0}
+.party .w-h,.party .more-h,.party main a{color:#0000EE}
+.party .art-body,.party .art-body p{font-family:'Times New Roman',Times,serif;color:#000}
+.party .box,.party .g-card{background:#CCFFFF;border:3px inset #C0C0C0}
+.party .btn{border:3px outset #fff;background:#C0C0C0;color:#000}
+.party footer{background:#000080;border-top:4px ridge #C0C0C0}
+@media(max-width:700px){.topbar .wrap{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}.topbar nav{flex-wrap:nowrap;overflow-x:auto;min-width:0;gap:18px;white-space:nowrap}.brand{font-size:18px;white-space:nowrap}.party .brand{font-size:10px}}
