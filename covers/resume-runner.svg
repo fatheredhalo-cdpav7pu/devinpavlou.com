@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" role="img" aria-label="Paper cut-out of a resume with legs, running">
+<defs>
+<pattern id="d" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.9" fill="#111"/></pattern>
+<pattern id="l" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1" fill="#111" opacity=".55"/></pattern>
+<g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 226 L96 262 L46 258"/><path d="M178 230 L214 254 L204 300"/>
+<path d="M66 120 L30 146 L46 172"/><path d="M234 112 L268 132 L284 98"/></g>
+<path id="shoeA" d="M46 244 q-14 -2 -18 10 q-4 14 -2 30 q12 4 18 -4 q0 -12 8 -18z"/>
+<path id="shoeB" d="M192 292 h20 q4 10 20 12 q12 3 10 14 h-52 q-2 -14 2 -26z"/>
+<path id="page" d="M72 26 L206 14 L240 44 L252 222 L86 238 Z"/>
+</defs>
+<g stroke="#FAF8F2" stroke-width="30" stroke-linejoin="round" style="filter:drop-shadow(3px 5px 3px rgba(0,0,0,.35))">
+<use href="#legs"/><g stroke-width="20" fill="#FAF8F2"><use href="#shoeA"/><use href="#shoeB"/><use href="#page"/></g></g>
+<use href="#legs" stroke="#111" stroke-width="12"/>
+<g stroke="#111" stroke-width="4" stroke-linejoin="round"><use href="#shoeA" fill="#B91C1C"/><use href="#shoeB" fill="#B91C1C"/><use href="#page" fill="#fff"/></g>
+<path d="M200 60 L240 46 L252 222 L170 230z" fill="url(#l)"/>
+<path d="M206 14 L210 48 L240 44z" fill="#ddd" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M206 14 L210 48 L240 44z" fill="url(#d)" opacity=".5"/>
+<g transform="rotate(-5 160 120)"><rect x="88" y="42" width="98" height="26" fill="#111827"/><text x="137" y="62" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="20" letter-spacing="2" fill="#fff">RESUME</text>
+<circle cx="136" cy="104" r="12" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="184" cy="104" r="12" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="140" cy="105" r="5" fill="#111"/><circle cx="188" cy="105" r="5" fill="#111"/>
+<path d="M136 134 q26 24 52 0z" fill="#B91C1C" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<g stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M100 178h120M100 194h104M100 210h114"/></g></g>
+</svg>
